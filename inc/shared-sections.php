@@ -1,6 +1,6 @@
 <?php
 /**
- * Site-wide Layout Engine sections: short videos, most read + most watched, editors' picks + opinion and the
+ * Site-wide Layout Engine sections: short videos, most talked about + most watched, editors' picks + opinion and the
  * archive row (template-parts/sections/shorts_section.php, trending_section.php, editors_opinion_section.php,
  * evergreen_section.php).
  *
@@ -8,7 +8,7 @@
  * header icon, and the taxonomy filters (?geographic=...) are not applied. So they are hidden while a filter
  * is active (has_active_section_filter()) and skipped on entity archives (get_term_archive_skip_layouts()).
  *
- * Here: the shared header, the lists (ranked by views, flagged by the editors) and the small pieces the
+ * Here: the shared header, the lists (ranked by views or by coverage, flagged by the editors) and the small pieces the
  * templates share. The Shorts feed lives in inc/youtube-shorts.php.
  */
 
@@ -233,6 +233,88 @@ function get_most_viewed_ids(array $post_types, int $limit, int $days): array
 
     set_transient($cache_key, $ids, RANKED_LIST_TTL);
     return $ids;
+}
+
+/**
+ * Entities and events with the most items published in the last $days days: the terms of the entity taxonomies
+ * (inc/taxonomy-helpers.php) that hold no other terms, most items first, then the one written about last.
+ * A period with fewer than $limit of them widens like get_most_viewed_ids(). Ids and counts are cached; names
+ * and links come from the cached term maps, so a renamed entity shows its new name at once.
+ *
+ * @return array<int, array{id:int,taxonomy:string,name:string,link:string,count:int}>
+ */
+function get_most_covered_entities(int $limit, int $days): array
+{
+    global $wpdb;
+    $limit = max(1, $limit);
+    $days = max(1, $days);
+    $taxonomies = get_entity_taxonomies();
+    $cache_key = 'most_covered_entities_' . md5(wp_json_encode([$limit, $days]));
+    $ranked = get_transient($cache_key);
+
+    if (!is_array($ranked)) {
+        $post_types = get_content_post_types();
+        $marks = static fn(array $values): string => implode(',', array_fill(0, count($values), '%s'));
+        $groups = []; // taxonomy => parent id => child ids: a term with children is a group, not an entity
+        foreach ($taxonomies as $taxonomy) {
+            $groups[$taxonomy] = get_taxonomy_children_index($taxonomy);
+        }
+
+        $ranked = [];
+        foreach (array_unique(array_merge([$days], RANKED_LIST_WINDOWS)) as $window) {
+            if ($window !== 0 && $window < $days) {
+                continue; // narrower than the section's own period
+            }
+            $where = "p.post_status = 'publish' AND p.post_type IN (" . $marks($post_types) . ') AND tt.taxonomy IN (' . $marks($taxonomies) . ')';
+            $params = array_merge($post_types, $taxonomies);
+            if ($window !== 0) {
+                $where .= ' AND p.post_date >= %s';
+                $params[] = get_days_ago_datetime($window);
+            }
+            $params[] = $limit * 3; // room for the groups skipped below
+
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders are built above.
+            $rows = $wpdb->get_results($wpdb->prepare(
+                "SELECT tt.term_id, tt.taxonomy, COUNT(*) AS items
+                FROM {$wpdb->posts} p
+                JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
+                JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
+                WHERE {$where}
+                GROUP BY tt.term_id, tt.taxonomy
+                ORDER BY items DESC, MAX(p.post_date) DESC, tt.term_id DESC
+                LIMIT %d",
+                $params
+            ), ARRAY_N);
+
+            $ranked = [];
+            foreach ($rows as [$term_id, $taxonomy, $items]) {
+                if (empty($groups[$taxonomy][(int) $term_id])) {
+                    $ranked[] = [(int) $term_id, (string) $taxonomy, (int) $items];
+                }
+            }
+            $ranked = array_slice($ranked, 0, $limit);
+            if (count($ranked) >= $limit) {
+                break;
+            }
+        }
+        set_transient($cache_key, $ranked, RANKED_LIST_TTL);
+    }
+
+    $entities = [];
+    foreach ($ranked as [$term_id, $taxonomy, $items]) {
+        $term = get_cached_taxonomy_term_map($taxonomy)[$term_id] ?? null;
+        if ($term && $term['link'] !== '') {
+            $entities[] = ['id' => $term_id, 'taxonomy' => $taxonomy, 'name' => $term['name'], 'link' => $term['link'], 'count' => $items];
+        }
+    }
+    return $entities;
+}
+
+/** "5 مواد": a number of published items (articles, videos, ...). */
+function n_items(int $n): string
+{
+    /* translators: %s: number of published items (articles, videos, ...) */
+    return sprintf(_n('%s item', '%s items', $n, 'hello-elementor-child'), number_format_i18n($n));
 }
 
 /**

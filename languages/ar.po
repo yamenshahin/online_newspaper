@@ -3579,8 +3579,8 @@ msgid "Shown wherever the program appears (program sections, program page). Use 
 msgstr "يظهر أينما ظهر البرنامج (أقسام البرامج وصفحة البرنامج). استخدم شعارًا مقصوصًا بإحكام على خلفية بيضاء أو شفافة. بدون شعار يظهر شعار بديل."
 
 #: template-parts/sections/trending_section.php:30
-msgid "Most read"
-msgstr "الأكثر قراءة"
+msgid "Most talked about"
+msgstr "الأكثر تداولاً"
 
 #: template-parts/sections/trending_section.php:31
 msgid "Most watched"
@@ -3811,3 +3811,15 @@ msgstr "جدول مقارنة السيارات"
 #, php-format
 msgid "Remove %s from the comparison"
 msgstr "إزالة %s من المقارنة"
+
+#. translators: %s: number of published items (articles, videos, ...)
+#: inc/shared-sections.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "لا توجد مواد"
+msgstr[1] "مادة واحدة"
+msgstr[2] "مادتان"
+msgstr[3] "%s مواد"
+msgstr[4] "%s مادة"
+msgstr[5] "%s مادة"
