@@ -380,13 +380,17 @@ function get_story_writer(int $post_id): array
     ];
 }
 
-/** Round portrait of a writer; without a photo, the first letter of the name on a tint of the accent color. */
-function render_writer_avatar(array $writer, string $size_class = 'w-16 h-16'): void
+/**
+ * Round portrait of a writer; without a photo, the image of the post ($post_id), and without either the first
+ * letter of the name on a tint of the accent color.
+ */
+function render_writer_avatar(array $writer, string $size_class = 'w-16 h-16', int $post_id = 0): void
 {
     $name = (string) ($writer['name'] ?? '');
-    $photo = !empty($writer['photo_id']) ? wp_get_attachment_image((int) $writer['photo_id'], 'thumbnail', false, [
+    $photo_id = (int) ($writer['photo_id'] ?? 0) ?: ($post_id ? (int) get_post_thumbnail_id($post_id) : 0);
+    $photo = $photo_id ? wp_get_attachment_image($photo_id, 'thumbnail', false, [
         'class' => 'h-full w-full object-cover',
-        'alt' => '', // the name is printed beside the photo
+        'alt' => '', // the name and the title are printed beside the photo
         'loading' => 'lazy',
     ]) : '';
 

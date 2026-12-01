@@ -5,7 +5,7 @@
  *
  * Two lists the editors curate from the post edit screen (field group "Editorial Flags"): the newest items
  * flagged `editor_pick` in a bordered list, and the newest items flagged `is_opinion` beside the round photo of
- * their writer (the post's first Editor term; its `photo` field, or the first letter of the name).
+ * their writer (the post's first Editor term; its `photo` field, else the post's image, else the first letter of the name).
  * A column without items is left out and the other takes the row; nothing is printed when both are empty.
  * Hidden while the page is filtered by a taxonomy.
  */
@@ -110,7 +110,7 @@ if (!$picks && !$opinions) {
                         $writer = get_story_writer($story->ID);
                         ?>
                         <article class="group flex items-center gap-space-md py-space-lg">
-                            <?php render_writer_avatar($writer); ?>
+                            <?php render_writer_avatar($writer, 'w-16 h-16', $story->ID); ?>
                             <div class="min-w-0 text-start">
                                 <h3 class="m-0 text-base font-bold leading-snug text-on-background transition-colors group-hover:text-primary md:text-lg">
                                     <a href="<?php echo esc_url(get_permalink($story)); ?>" class="line-clamp-3"><?php echo esc_html(get_the_title($story)); ?></a>
