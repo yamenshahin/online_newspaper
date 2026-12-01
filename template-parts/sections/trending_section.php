@@ -62,6 +62,11 @@ $talked_list_classes = count($most_talked) > 4
                 <ol class="<?php echo esc_attr($talked_list_classes); ?>">
                     <?php foreach ($most_talked as $index => $entity):
                         $kind = get_taxonomy($entity['taxonomy']);
+                        $items = n_items($entity['count']);
+                        if ($entity['days'] === 7) { // a widened period (too few entities in a week) gets no period
+                            /* translators: %s: a number of items, e.g. "6 items" */
+                            $items = sprintf(__('%s this week', 'hello-elementor-child'), $items);
+                        }
                         ?>
                         <li class="group flex items-start gap-space-md border-b border-white/10 py-space-md">
                             <span class="w-10 shrink-0 text-center text-4xl font-bold leading-none text-[color:var(--band-accent)]" aria-hidden="true">
@@ -72,7 +77,7 @@ $talked_list_classes = count($most_talked) > 4
                                     <?php if ($kind): ?>
                                         <span class="font-bold"><?php echo esc_html($kind->labels->name); ?></span>
                                     <?php endif; ?>
-                                    <span><?php echo esc_html(n_items($entity['count'])); ?></span>
+                                    <span><?php echo esc_html($items); ?></span>
                                 </div>
                                 <h3 class="m-0 text-base font-bold leading-snug text-white md:text-lg">
                                     <a href="<?php echo esc_url($entity['link']); ?>"

@@ -3823,3 +3823,9 @@ msgstr[2] "مادتان"
 msgstr[3] "%s مواد"
 msgstr[4] "%s مادة"
 msgstr[5] "%s مادة"
+
+#. translators: %s: a number of items, e.g. "6 items"
+#: template-parts/sections/trending_section.php
+#, php-format
+msgid "%s this week"
+msgstr "%s هذا الأسبوع"

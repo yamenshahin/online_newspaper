@@ -238,10 +238,11 @@ function get_most_viewed_ids(array $post_types, int $limit, int $days): array
 /**
  * Entities and events with the most items published in the last $days days: the terms of the entity taxonomies
  * (inc/taxonomy-helpers.php) that hold no other terms, most items first, then the one written about last.
- * A period with fewer than $limit of them widens like get_most_viewed_ids(). Ids and counts are cached; names
- * and links come from the cached term maps, so a renamed entity shows its new name at once.
+ * A period with fewer than $limit of them widens like get_most_viewed_ids(): `days` is the period the counts
+ * cover in the end (0 = no date limit). Ids and counts are cached; names and links come from the cached term
+ * maps, so a renamed entity shows its new name at once.
  *
- * @return array<int, array{id:int,taxonomy:string,name:string,link:string,count:int}>
+ * @return array<int, array{id:int,taxonomy:string,name:string,link:string,count:int,days:int}>
  */
 function get_most_covered_entities(int $limit, int $days): array
 {
@@ -249,7 +250,7 @@ function get_most_covered_entities(int $limit, int $days): array
     $limit = max(1, $limit);
     $days = max(1, $days);
     $taxonomies = get_entity_taxonomies();
-    $cache_key = 'most_covered_entities_' . md5(wp_json_encode([$limit, $days]));
+    $cache_key = 'most_covered_entities_v2_' . md5(wp_json_encode([$limit, $days])); // v2: rows carry their period
     $ranked = get_transient($cache_key);
 
     if (!is_array($ranked)) {
@@ -289,7 +290,7 @@ function get_most_covered_entities(int $limit, int $days): array
             $ranked = [];
             foreach ($rows as [$term_id, $taxonomy, $items]) {
                 if (empty($groups[$taxonomy][(int) $term_id])) {
-                    $ranked[] = [(int) $term_id, (string) $taxonomy, (int) $items];
+                    $ranked[] = [(int) $term_id, (string) $taxonomy, (int) $items, (int) $window];
                 }
             }
             $ranked = array_slice($ranked, 0, $limit);
@@ -301,10 +302,10 @@ function get_most_covered_entities(int $limit, int $days): array
     }
 
     $entities = [];
-    foreach ($ranked as [$term_id, $taxonomy, $items]) {
+    foreach ($ranked as [$term_id, $taxonomy, $items, $window]) {
         $term = get_cached_taxonomy_term_map($taxonomy)[$term_id] ?? null;
         if ($term && $term['link'] !== '') {
-            $entities[] = ['id' => $term_id, 'taxonomy' => $taxonomy, 'name' => $term['name'], 'link' => $term['link'], 'count' => $items];
+            $entities[] = ['id' => $term_id, 'taxonomy' => $taxonomy, 'name' => $term['name'], 'link' => $term['link'], 'count' => $items, 'days' => $window];
         }
     }
     return $entities;
