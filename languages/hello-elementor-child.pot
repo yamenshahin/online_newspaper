@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-22T07:20:51+00:00\n"
+"POT-Creation-Date: 2026-12-01T03:50:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: hello-elementor-child\n"
@@ -66,7 +66,7 @@ msgstr ""
 
 #. translators: %d: page number
 #: archive-car.php:14
-#: archive-car.php:21
+#: archive-car.php:22
 #: car-brands.php:28
 #: inc/cars/directory.php:348
 #: inc/cars/helpers.php:533
@@ -86,7 +86,7 @@ msgid "All car brands by country of origin"
 msgstr ""
 
 #: car-brands.php:27
-#: template-parts/sections/car_home_section.php:126
+#: template-parts/sections/car_home_section.php:130
 msgid "All brands"
 msgstr ""
 
@@ -110,8 +110,8 @@ msgid "Choose…"
 msgstr ""
 
 #: functions.php:158
-#: template-parts/sections/geographic_section.php:150
-#: template-parts/sections/geographic_section.php:249
+#: template-parts/sections/geographic_section.php:135
+#: template-parts/sections/geographic_section.php:234
 #: template-parts/sections/program_series_section.php:289
 #: template-parts/sections/program_series_section.php:308
 msgid "Show more"
@@ -165,7 +165,7 @@ msgstr ""
 
 #: functions.php:729
 #: inc/submissions/registry.php:71
-#: template-parts/entities/entity-browse-section.php:88
+#: template-parts/entities/entity-browse-section.php:86
 msgid "Saudi Government Entities"
 msgstr ""
 
@@ -175,7 +175,7 @@ msgstr ""
 
 #: functions.php:733
 #: inc/submissions/registry.php:72
-#: template-parts/entities/entity-browse-section.php:89
+#: template-parts/entities/entity-browse-section.php:87
 msgid "Private Sector"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgstr ""
 #: functions.php:737
 #: inc/acf-json-strings.php:413
 #: inc/submissions/registry.php:73
-#: template-parts/entities/entity-browse-section.php:90
+#: template-parts/entities/entity-browse-section.php:88
 msgid "Events"
 msgstr ""
 
@@ -197,7 +197,7 @@ msgstr ""
 #: functions.php:741
 #: inc/acf-json-strings.php:432
 #: inc/submissions/registry.php:74
-#: template-parts/entities/entity-browse-section.php:91
+#: template-parts/entities/entity-browse-section.php:89
 msgid "International Entities"
 msgstr ""
 
@@ -1971,14 +1971,14 @@ msgid "A link to an international entity"
 msgstr ""
 
 #: inc/cars.php:20
-#: template-parts/sections/car_compare_section.php:119
+#: template-parts/sections/car_compare_section.php:124
 msgid "Make"
 msgstr ""
 
 #: inc/cars.php:21
 #: inc/cars/helpers.php:1102
 #: taxonomy-car_make.php:32
-#: template-parts/sections/car_compare_section.php:125
+#: template-parts/sections/car_compare_section.php:130
 msgid "Model"
 msgstr ""
 
@@ -2273,7 +2273,7 @@ msgid "Breadcrumb"
 msgstr ""
 
 #: inc/cars/helpers.php:589
-#: inc/shared-sections.php:133
+#: inc/shared-sections.php:135
 #: template-parts/sections/infographics_section.php:95
 #: template-parts/sections/interviews_section.php:97
 #: template-parts/sections/podcasts_section.php:99
@@ -2370,7 +2370,7 @@ msgstr ""
 #: inc/cars/helpers.php:1103
 #: single-car_model_year.php:100
 #: taxonomy-car_make.php:86
-#: template-parts/sections/car_compare_section.php:130
+#: template-parts/sections/car_compare_section.php:135
 msgid "Trim"
 msgstr ""
 
@@ -2399,14 +2399,14 @@ msgid "You may also like"
 msgstr ""
 
 #. translators: %s: human time difference, e.g. "8 hours"
-#: inc/shared-sections.php:354
+#: inc/shared-sections.php:356
 #: template-parts/cards/card-grid-story.php:36
 #: template-parts/cards/card-hero-featured.php:63
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: inc/shared-sections.php:372
+#: inc/shared-sections.php:374
 #: single-podcast.php:11
 #: single.php:19
 #: template-parts/cards/card-grid-story.php:15
@@ -2990,7 +2990,7 @@ msgid "No options available"
 msgstr ""
 
 #: inc/submissions/registry.php:424
-#: template-parts/entities/entity-browse-section.php:82
+#: template-parts/entities/entity-browse-section.php:80
 msgid "Loading…"
 msgstr ""
 
@@ -3402,7 +3402,7 @@ msgid "Remove filter: %s"
 msgstr ""
 
 #: template-parts/cars/filter-chips.php:50
-#: template-parts/sections/car_compare_section.php:148
+#: template-parts/sections/car_compare_section.php:153
 msgid "Clear all"
 msgstr ""
 
@@ -3444,32 +3444,31 @@ msgstr ""
 msgid "Pages"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:77
-#: template-parts/sections/filter_section.php:21
-msgid "Entities"
+#: template-parts/entities/entity-browse-section.php:75
+msgid "Entities and events directory"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:83
+#: template-parts/entities/entity-browse-section.php:81
 msgid "No entities in this group"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:84
+#: template-parts/entities/entity-browse-section.php:82
 msgid "Loading failed, click to retry"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:85
+#: template-parts/entities/entity-browse-section.php:83
 msgid "No results"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:86
+#: template-parts/entities/entity-browse-section.php:84
 msgid "Too many results, type a more specific word to narrow the search"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:204
+#: template-parts/entities/entity-browse-section.php:193
 msgid "Search for an entity or event"
 msgstr ""
 
-#: template-parts/entities/entity-browse-section.php:211
+#: template-parts/entities/entity-browse-section.php:200
 msgid "Add your entity or event"
 msgstr ""
 
@@ -3516,7 +3515,7 @@ msgstr ""
 msgid "Show ad %d"
 msgstr ""
 
-#: template-parts/sections/cars_section.php:91
+#: template-parts/sections/cars_section.php:77
 #: template-parts/sections/car_compare_section.php:56
 msgctxt "cars"
 msgid "Loading…"
@@ -3531,12 +3530,12 @@ msgid "Pick two to four cars and compare their specifications and prices side by
 msgstr ""
 
 #: template-parts/sections/car_compare_section.php:54
-#: template-parts/sections/car_compare_section.php:127
+#: template-parts/sections/car_compare_section.php:132
 msgid "Choose a model"
 msgstr ""
 
 #: template-parts/sections/car_compare_section.php:55
-#: template-parts/sections/car_compare_section.php:132
+#: template-parts/sections/car_compare_section.php:137
 msgid "Choose a year and trim"
 msgstr ""
 
@@ -3545,39 +3544,39 @@ msgid "The comparison could not be loaded, try again."
 msgstr ""
 
 #: template-parts/sections/car_compare_section.php:60
-#: template-parts/sections/car_compare_section.php:151
+#: template-parts/sections/car_compare_section.php:156
 msgid "Pick at least two cars"
 msgstr ""
 
-#: template-parts/sections/car_compare_section.php:79
-#: template-parts/sections/car_highlights_section.php:38
-#: template-parts/sections/car_home_section.php:94
+#: template-parts/sections/car_compare_section.php:82
+#: template-parts/sections/car_highlights_section.php:40
+#: template-parts/sections/car_home_section.php:96
 msgid "All cars"
 msgstr ""
 
-#: template-parts/sections/car_compare_section.php:84
+#: template-parts/sections/car_compare_section.php:89
 msgid "Comparing cars requires JavaScript to be enabled in the browser."
 msgstr ""
 
 #. translators: %s: slot number, 1 to 4
-#: template-parts/sections/car_compare_section.php:99
+#: template-parts/sections/car_compare_section.php:104
 #, php-format
 msgid "Car %s"
 msgstr ""
 
-#: template-parts/sections/car_compare_section.php:103
+#: template-parts/sections/car_compare_section.php:108
 msgid "Optional"
 msgstr ""
 
-#: template-parts/sections/car_compare_section.php:114
+#: template-parts/sections/car_compare_section.php:119
 msgid "Change"
 msgstr ""
 
-#: template-parts/sections/car_compare_section.php:121
+#: template-parts/sections/car_compare_section.php:126
 msgid "Choose a make"
 msgstr ""
 
-#: template-parts/sections/car_compare_section.php:144
+#: template-parts/sections/car_compare_section.php:149
 msgid "Compare"
 msgstr ""
 
@@ -3585,23 +3584,23 @@ msgstr ""
 msgid "This week's highlights"
 msgstr ""
 
-#: template-parts/sections/car_highlights_section.php:32
+#: template-parts/sections/car_highlights_section.php:30
 msgid "Recent models"
 msgstr ""
 
-#: template-parts/sections/car_home_section.php:100
+#: template-parts/sections/car_home_section.php:104
 msgid "Shop by budget"
 msgstr ""
 
-#: template-parts/sections/car_home_section.php:110
+#: template-parts/sections/car_home_section.php:114
 msgid "Choose your car by shape"
 msgstr ""
 
-#: template-parts/sections/car_home_section.php:120
+#: template-parts/sections/car_home_section.php:124
 msgid "Choose your brand to follow its news and cars"
 msgstr ""
 
-#: template-parts/sections/car_home_section.php:140
+#: template-parts/sections/car_home_section.php:144
 msgid "All brands by country of origin"
 msgstr ""
 
@@ -3621,25 +3620,25 @@ msgstr ""
 msgid "From our archive: stories worth another look"
 msgstr ""
 
-#: template-parts/sections/geographic_section.php:15
-msgid "Geographic Locations"
+#: template-parts/sections/geographic_section.php:8
+msgid "Countries and cities"
 msgstr ""
 
-#: template-parts/sections/geographic_section.php:137
-#: template-parts/sections/geographic_section.php:236
+#: template-parts/sections/geographic_section.php:122
+#: template-parts/sections/geographic_section.php:221
 msgid "item"
 msgstr ""
 
-#: template-parts/sections/geographic_section.php:177
+#: template-parts/sections/geographic_section.php:162
 msgid "Regions"
 msgstr ""
 
-#: template-parts/sections/geographic_section.php:197
+#: template-parts/sections/geographic_section.php:182
 #, php-format
 msgid "All %s"
 msgstr ""
 
-#: template-parts/sections/geographic_section.php:203
+#: template-parts/sections/geographic_section.php:188
 msgid "Total"
 msgstr ""
 

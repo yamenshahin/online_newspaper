@@ -12,10 +12,8 @@
  * preloaded), and search uses /hello/v1/entity-search. See initEntityBrowse()
  * in assets/js/filters.js. No post counts are shown.
  *
- * $args: section_title, subtitle, department
+ * $args: department. One fixed title on every page: the row's title and subtitle fields are not shown.
  */
-$section_title = $args['section_title'] ?? '';
-$subtitle = $args['subtitle'] ?? '';
 $department = $args['department'] ?? null;
 
 // Render once per page: the JS and the search box assume a single instance.
@@ -74,7 +72,7 @@ if ($has_gov) {
     $default_type = 'international';
 }
 
-$section_title = $section_title ?: __('Entities', 'hello-elementor-child');
+$section_title = __('Entities and events directory', 'hello-elementor-child');
 
 $pill_class = 'entity-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm border border-surface-container-highest bg-surface-container-lowest hover:border-primary hover:text-primary transition-colors';
 
@@ -147,18 +145,9 @@ $render_sub_tabs = static function (array $groups, int $default_id, string $type
     data-department="<?php echo esc_attr((string) $dept_id); ?>"
     data-pill-class="<?php echo esc_attr($pill_class); ?>"
     data-i18n="<?php echo esc_attr(wp_json_encode($i18n, JSON_UNESCAPED_UNICODE)); ?>">
+    <?php // header of the posts sections (icon + h2), title only: the subtitle is not shown
+    render_shared_section_header(['title' => $section_title, 'department' => $dept_term]); ?>
     <div class="flex flex-col gap-space-md">
-        <div class="flex flex-col items-start gap-space-xs">
-            <span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">
-                <?php echo esc_html($section_title); ?>
-            </span>
-            <?php if ($subtitle): ?>
-                <h3 class="font-headline-sm text-headline-sm text-on-background mt-1">
-                    <?php echo esc_html($subtitle); ?>
-                </h3>
-            <?php endif; ?>
-        </div>
-
         <div
             class="entity-type-bar flex flex-wrap items-center gap-3 border-b border-surface-container-highest/40 pb-2">
             <div class="entity-type-tabs flex flex-wrap gap-2 flex-1 min-w-0" role="tablist">

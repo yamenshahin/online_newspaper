@@ -4,15 +4,8 @@
  * Hierarchical: Parents (Countries) ← Children (Cities)
  */
 $department = $args['department'] ?? null;
-$section = $args['section'] ?? [];
-if (!empty($section)) {
-    $section_title = $section['section_title'] ?? '';
-    $subtitle = $section['subtitle'] ?? '';
-} else {
-    $section_title = get_sub_field('section_title');
-    $subtitle = get_sub_field('subtitle');
-}
-$section_title = $section_title ?: __('Geographic Locations', 'hello-elementor-child');
+// One fixed title on every page: the row's title and subtitle fields are not shown.
+$section_title = __('Countries and cities', 'hello-elementor-child');
 $target_taxonomy = 'geographic';
 $query_var = 'geographic';
 $active_terms = [];
@@ -80,17 +73,9 @@ if (!empty($_GET[$query_var])) {
 <section
     class="w-full px-margin-mobile lg:px-margin py-space-lg border-b border-surface-container-highest/30 last:border-0"
     id="geographic-filter-section">
+    <?php // header of the posts sections (icon + h2), title only
+    render_shared_section_header(['title' => $section_title, 'department' => $department]); ?>
     <div class="flex flex-col gap-space-md">
-        <div class="flex flex-col items-start gap-space-xs text-start">
-            <span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">
-                <?php echo esc_html($section_title); ?>
-            </span>
-            <?php if (!empty($subtitle)): ?>
-                <h3 class="font-headline-sm text-headline-sm text-on-background mt-1">
-                    <?php echo esc_html($subtitle); ?>
-                </h3>
-            <?php endif; ?>
-        </div>
         <div class="relative">
             <!-- Grid Wrap View (Parents) -->
             <div id="geo-parents-view"

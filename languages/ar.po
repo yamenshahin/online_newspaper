@@ -3270,8 +3270,8 @@ msgstr "عرض المزيد من السيارات"
 
 #: template-parts/entities/entity-browse-section.php:77
 #: template-parts/sections/filter_section.php:21
-msgid "Entities"
-msgstr "الجهات"
+msgid "Entities and events directory"
+msgstr "دليل الجهات والفعاليات"
 
 #: template-parts/entities/entity-browse-section.php:83
 msgid "No entities in this group"
@@ -3364,8 +3364,8 @@ msgid "All car brands by country of origin"
 msgstr "كل علامات السيارات حسب بلد المنشأ"
 
 #: template-parts/sections/geographic_section.php:15
-msgid "Geographic Locations"
-msgstr ""
+msgid "Countries and cities"
+msgstr "الدول والمدن"
 
 #: template-parts/sections/geographic_section.php:137
 #: template-parts/sections/geographic_section.php:236
