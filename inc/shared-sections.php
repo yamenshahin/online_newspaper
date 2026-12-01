@@ -95,11 +95,13 @@ function has_active_section_filter(): bool
  *   @type string       $more_label Default "More".
  *   @type bool         $external   The link leaves the site (new tab).
  *   @type WP_Term|null $department Department of the page, for the icon.
+ *   @type string       $tag        Heading tag, h2 unless the header is the page title (h1).
  * }
  */
 function render_shared_section_header(array $args): void
 {
-    $args += ['title' => '', 'subtitle' => '', 'badge' => '', 'more_url' => '', 'more_label' => '', 'external' => false, 'department' => null];
+    $args += ['title' => '', 'subtitle' => '', 'badge' => '', 'more_url' => '', 'more_label' => '', 'external' => false, 'department' => null, 'tag' => 'h2'];
+    $tag = $args['tag'] === 'h1' ? 'h1' : 'h2';
     $more_icon_path = get_stylesheet_directory() . '/assets/images/more-icon.svg';
     ?>
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
@@ -107,9 +109,9 @@ function render_shared_section_header(array $args): void
             <?php // flex-wrap: on a phone the badge drops under the title instead of squeezing it onto two lines ?>
             <div class="flex flex-wrap items-center gap-space-xs">
                 <?php render_department_icon($args['department'] instanceof WP_Term ? $args['department'] : null); ?>
-                <h2 class="font-headline-lg text-headline-lg text-on-background">
+                <<?php echo $tag; ?> class="font-headline-lg text-headline-lg text-on-background">
                     <?php echo esc_html($args['title']); ?>
-                </h2>
+                </<?php echo $tag; ?>>
                 <?php if ($args['badge'] !== ''): ?>
                     <span
                         class="px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary font-label-caps text-label-caps font-bold shrink-0 whitespace-nowrap"><?php echo esc_html($args['badge']); ?></span>

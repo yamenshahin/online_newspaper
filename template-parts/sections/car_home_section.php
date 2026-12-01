@@ -10,7 +10,7 @@
  * tiles and grids is scoped to it (no script is needed).
  */
 
-if (!function_exists('car_section_header') || !function_exists('car_price_ranges')) {
+if (!function_exists('car_section_open') || !function_exists('car_price_ranges')) {
     return;
 }
 
@@ -64,10 +64,6 @@ if (!$show_budget && !$show_body_types && !$top_makes && !$origin_blocks) {
     return;
 }
 
-// Section header recipe (eyebrow + headline): the title is the eyebrow when a subtitle gives the headline.
-$headline = $subtitle !== '' ? $subtitle : $section_title;
-$eyebrow = $subtitle !== '' ? $section_title : '';
-
 /** Block header: h3 + optional count pill + optional link (the section header one level down). */
 $block_header = static function (string $title, string $count = '', string $more_url = '', string $more_label = ''): void {
     echo '<div class="car-home-block-header mb-4 flex flex-wrap items-center justify-between gap-space-sm">';
@@ -91,7 +87,15 @@ $block_gap = ''; // mt-space-xl from the second visible block on
     <?php car_section_open('car-home-section'); ?>
 
     <?php if (empty($section['hide_header'])) { // the car archive shows the filter's header above instead
-        car_section_header($headline, $eyebrow, n_cars(car_total_count()), $archive_url, __('All cars', 'hello-elementor-child'));
+        // header of the posts sections: icon, h2, car count badge, subtitle, link
+        render_shared_section_header([
+            'title' => $section_title,
+            'subtitle' => $subtitle,
+            'badge' => n_cars(car_total_count()),
+            'more_url' => $archive_url,
+            'more_label' => __('All cars', 'hello-elementor-child'),
+            'department' => $args['department'] ?? null,
+        ]);
     } ?>
 
     <?php if ($show_budget): ?>

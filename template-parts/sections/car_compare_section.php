@@ -5,13 +5,13 @@
  *
  * Lists, REST routes and the table: inc/cars/compare.php; behaviour: assets/js/car-compare.js, which needs the
  * data-compare-* hooks below. A shared link (?car_compare=ID,ID) arrives with its slots filled and its table
- * printed, so it needs no request. Header recipe of the car directory home section: the title is the eyebrow
- * when a subtitle gives the headline. The content is site-wide ($args['department'] is not read); skipped on
+ * printed, so it needs no request. Header of the posts sections (render_shared_section_header(): icon, h2,
+ * subtitle, link). The content is site-wide ($args['department'] only sets the header icon); skipped on
  * entity term archives (get_term_archive_skip_layouts()). The wrapper carries `car-directory`: the component
  * CSS of the car blocks is scoped to it.
  */
 
-if (!function_exists('get_car_compare_table_html') || !function_exists('car_section_header') || !function_exists('car_filter_select_style')) {
+if (!function_exists('get_car_compare_table_html') || !function_exists('car_section_open') || !function_exists('car_filter_select_style')) {
     return;
 }
 
@@ -75,8 +75,13 @@ $select_style = car_filter_select_style();
 <div class="car-directory car-compare scroll-mt-20" id="car-compare" data-car-compare>
     <?php
     car_section_open('car-compare-section');
-    // the subtitle (it always has one: the fallback) is the headline, the title its eyebrow
-    car_section_header($subtitle, $section_title, '', get_cars_archive_url(), __('All cars', 'hello-elementor-child'));
+    render_shared_section_header([
+        'title' => $section_title,
+        'subtitle' => $subtitle,
+        'more_url' => get_cars_archive_url(),
+        'more_label' => __('All cars', 'hello-elementor-child'),
+        'department' => $args['department'] ?? null,
+    ]);
     ?>
 
     <noscript>

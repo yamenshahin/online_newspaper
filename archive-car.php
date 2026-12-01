@@ -15,6 +15,7 @@ get_header();
                 'subtitle' => __('Find your car by make, model, year, price and specifications', 'hello-elementor-child'),
                 'posts_limit' => CAR_FILTER_PER_PAGE,
             ],
+            'department' => function_exists('get_cars_department') ? get_cars_department() : null, // header icon
         ]
     );
     // under the filter: budget, body types, brands, origins (same layout as on the cars department)

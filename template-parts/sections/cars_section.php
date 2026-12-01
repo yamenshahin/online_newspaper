@@ -48,30 +48,16 @@ $ctx = [
     data-is-archive="<?php echo $is_car_archive ? '1' : '0'; ?>"
     data-per-page="<?php echo esc_attr((string) $posts_limit); ?>">
 
-    <div class="flex flex-col items-start gap-space-xs mb-6 text-start">
-        <?php if ($is_car_archive): ?>
-            <div class="flex flex-wrap items-center gap-space-sm">
-                <h1 class="font-headline-sm text-headline-sm md:font-headline-lg md:text-headline-lg text-on-background">
-                    <?php echo esc_html($section_title); ?>
-                </h1>
-                <?php if (function_exists('car_pill')) {
-                    echo car_pill(n_cars(car_total_count()), '', 'primary'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper
-                } ?>
-            </div>
-            <?php if ($subtitle): ?>
-                <p class="font-body-sm text-body-sm text-on-surface-variant"><?php echo esc_html($subtitle); ?></p>
-            <?php endif; ?>
-        <?php else: ?>
-            <span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">
-                <?php echo esc_html($section_title); ?>
-            </span>
-            <?php if ($subtitle): ?>
-                <h2 class="font-headline-sm text-headline-sm md:font-headline-lg md:text-headline-lg text-on-background">
-                    <?php echo esc_html($subtitle); ?>
-                </h2>
-            <?php endif; ?>
-        <?php endif; ?>
-    </div>
+    <?php
+    // header of the posts sections (icon, title, subtitle); on the archive it is the page title, with the car count
+    render_shared_section_header([
+        'title' => $section_title,
+        'subtitle' => trim((string) $subtitle),
+        'badge' => $is_car_archive ? n_cars(car_total_count()) : '',
+        'department' => $args['department'] ?? null,
+        'tag' => $is_car_archive ? 'h1' : 'h2',
+    ]);
+    ?>
 
     <form method="get" action="<?php echo esc_url($base_url); ?>" class="cars-filter-form" role="search">
         <?php get_template_part('template-parts/cars/filter', 'taxonomies', $ctx); ?>
