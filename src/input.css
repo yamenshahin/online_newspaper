@@ -111,6 +111,13 @@
     --color-error: #ba1a1a;
     --color-on-tertiary-fixed-variant: #3a473c;
     --color-surface-tint: #057338;
+    /* Fixed colours: --color-primary is replaced by each department's colour on its pages
+       (functions.php), these two never are.
+       --color-primary-default: the default primary (keep equal to --color-primary above):
+           bg-primary-default, text-primary-default, var(--color-primary-default).
+       --color-brand-purple: the purple of the logo: bg-brand-purple, text-brand-purple, var(--color-brand-purple). */
+    --color-primary-default: #057338;
+    --color-brand-purple: #734a9e;
 
     /* Border Radius */
     --radius-DEFAULT: 0.25rem;
