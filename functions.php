@@ -47,6 +47,20 @@ add_action('after_setup_theme', function () {
 	add_editor_style('assets/css/editor-style.css');
 });
 
+// Front-end AJAX (admin-ajax.php) answers with HTML that visitors see. WordPress counts that file as wp-admin and
+// would build the answer in the language a logged-in user picked for their dashboard (English source strings
+// for an English dashboard): use the site's language instead. Only for actions open to visitors
+// (wp_ajax_nopriv_*); the dashboard's own heartbeat keeps the user's language.
+add_action('admin_init', function () {
+	if (!wp_doing_ajax()) {
+		return;
+	}
+	$action = isset($_REQUEST['action']) && is_string($_REQUEST['action']) ? wp_unslash($_REQUEST['action']) : '';
+	if ($action !== '' && $action !== 'heartbeat' && has_action('wp_ajax_nopriv_' . $action) && determine_locale() !== get_locale()) {
+		switch_to_locale(get_locale());
+	}
+}, 1);
+
 // ACF field groups, post types and taxonomies (acf-json) translate through the theme domain.
 // Not on ACF's own editors (field groups, post types, taxonomies, their list/sync and AJAX): they would show the
 // translated labels, and saving would write the Arabic into acf-json instead of the English source strings.
