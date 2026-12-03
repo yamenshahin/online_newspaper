@@ -301,8 +301,8 @@ function car_cheapest_per_model_ids(array $args): array
     };
     $min_year = (int) wp_date('Y') - 1;
     $years = array_filter($map('model_year'), static fn($y) => $y >= $min_year);
-    // SAR prices only (some imported trims are priced in USD), and no import glitches like "1"
-    $prices = array_diff_key(array_filter($map('price'), static fn($p) => $p >= 1000), array_flip(car_usd_ids()));
+    // riyal prices only (some trims are priced in another currency), and no import glitches like "1"
+    $prices = array_diff_key(array_filter($map('price'), static fn($p) => $p >= 1000), array_flip(car_foreign_price_ids()));
     $ids = array_keys($years);
     if (isset($args['price_min'])) {
         $lo = max(1, (int) $args['price_min']);
@@ -405,44 +405,99 @@ function sar_text(string $amount): string
     return sprintf(__('%s SAR', 'hello-elementor-child'), $amount);
 }
 
-/** "12,500 دولار أمريكي" ('' when there is no price). */
-function format_usd($n): string
+/** The site's own currency: budget pages, the price filter and every price range are in it. */
+const CAR_BASE_CURRENCY = 'SAR';
+
+/**
+ * Every currency a car price can be in: code => label (the dropdown of the car edit form) and amount format.
+ * The only place that names them: the dropdown, every printed price and the riyal-only lists read this table.
+ * A new currency is one more line here (plus its Arabic in languages/ar.po).
+ *
+ * @return array<string, array{label: string, format: string}>
+ */
+function car_currencies(): array
 {
-    /* translators: %s: amount */
-    return is_numeric($n) && $n > 0 ? sprintf(__('%s US dollars', 'hello-elementor-child'), format_number($n)) : '';
+    return [
+        'SAR' => [
+            'label' => __('Saudi riyal', 'hello-elementor-child'),
+            /* translators: %s: amount */
+            'format' => __('%s SAR', 'hello-elementor-child'),
+        ],
+        'USD' => [
+            'label' => __('US dollar', 'hello-elementor-child'),
+            /* translators: %s: amount */
+            'format' => __('%s US dollars', 'hello-elementor-child'),
+        ],
+        'EUR' => [
+            'label' => __('Euro', 'hello-elementor-child'),
+            /* translators: %s: amount */
+            'format' => __('%s euros', 'hello-elementor-child'),
+        ],
+        'GBP' => [
+            'label' => __('Pound sterling', 'hello-elementor-child'),
+            /* translators: %s: amount */
+            'format' => __('%s pounds sterling', 'hello-elementor-child'),
+        ],
+        'AED' => [
+            'label' => __('UAE dirham', 'hello-elementor-child'),
+            /* translators: %s: amount */
+            'format' => __('%s UAE dirhams', 'hello-elementor-child'),
+        ],
+    ];
+}
+
+/** A currency code from car_currencies(); anything else (empty, unknown) is the site's own currency. */
+function car_currency_code($code): string
+{
+    $code = is_string($code) ? strtoupper(trim($code)) : '';
+    return isset(car_currencies()[$code]) ? $code : CAR_BASE_CURRENCY;
 }
 
 /**
- * Currency of a car's amounts (`price_currency`): 'USD' for some imported trims, otherwise 'SAR'. Its price,
- * its own price table and the stored price lists that name it all use it; costs worked out by the source with
- * Saudi tariffs (home charging) stay in riyals.
+ * Currency of a car's amounts (`price_currency`). Its price, its own price table and the stored price lists
+ * that name it all use it; costs worked out with Saudi tariffs (home charging) stay in riyals.
  */
 function car_currency(int $post_id): string
 {
-    return get_post_meta($post_id, 'price_currency', true) === 'USD' ? 'USD' : 'SAR';
+    return car_currency_code(get_post_meta($post_id, 'price_currency', true));
 }
 
-/** IDs of the cars priced in USD, cached per data version: left out wherever prices are compared in riyals. */
-function car_usd_ids(): array
+/**
+ * IDs of the cars priced in another currency than the site's own, cached per data version: left out wherever
+ * prices are compared or listed in riyals (budget pages, price filter, weekly picks).
+ */
+function car_foreign_price_ids(): array
 {
     static $memo = null;
     if ($memo !== null) {
         return $memo;
     }
-    $key = 'car_usd_ids_' . car_directory_data_version();
+    $key = 'car_foreign_price_ids_' . car_directory_data_version();
     $ids = get_transient($key);
     if (!is_array($ids)) {
         global $wpdb;
-        $ids = array_map('intval', $wpdb->get_col("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'price_currency' AND meta_value = 'USD'"));
+        $codes = array_diff(array_keys(car_currencies()), [CAR_BASE_CURRENCY]);
+        $ids = $codes ? array_map('intval', $wpdb->get_col(
+            "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'price_currency' AND meta_value IN ('" . implode("','", array_map('esc_sql', $codes)) . "')"
+        )) : [];
         set_transient($key, $ids, DAY_IN_SECONDS);
     }
     return $memo = $ids;
 }
 
-/** An amount in a currency from car_currency() ('' when there is no amount). */
+/** Old name of car_foreign_price_ids(): kept so files uploaded one at a time never call a missing function. */
+function car_usd_ids(): array
+{
+    return car_foreign_price_ids();
+}
+
+/** An amount in a currency of car_currencies() ('' when there is no amount). */
 function format_price($n, string $currency): string
 {
-    return $currency === 'USD' ? format_usd($n) : format_sar($n);
+    if (!is_numeric($n) || $n <= 0) {
+        return '';
+    }
+    return sprintf(car_currencies()[car_currency_code($currency)]['format'], format_number($n));
 }
 
 /** A car's price in its own currency; '' when it has none. */
@@ -1072,9 +1127,9 @@ function car_price_table(string $title, array $header, array $rows, string $eyeb
 }
 
 /**
- * Price table stored by the import on make / model terms (`_car_price_table`), names linked to our pages.
- * The stored numbers carry no currency: a row takes the one of the trim it names ($currency_by_name,
- * name => car_currency()), SAR otherwise (make lists hold SAR prices only).
+ * Price table stored on origin / make / model terms (`_car_price_table`), names linked to our pages.
+ * A row is printed in its own `currency` when it has one; else in the currency of the trim it names
+ * ($currency_by_name, name => car_currency()); else in the site's own.
  */
 function car_term_price_table(WP_Term $term, array $link_by_name = [], array $currency_by_name = []): void
 {
@@ -1091,7 +1146,7 @@ function car_term_price_table(WP_Term $term, array $link_by_name = [], array $cu
         }
         $cells = array_key_exists('price_min', $r) ? [$r['price_min'] ?? null, $r['price_max'] ?? null] : [$r['price'] ?? null];
         $has_price = $has_price || array_filter($cells, 'is_numeric');
-        $currency = $currency_by_name[$r['name']] ?? 'SAR';
+        $currency = !empty($r['currency']) ? car_currency_code($r['currency']) : ($currency_by_name[$r['name']] ?? CAR_BASE_CURRENCY);
         $cells = array_map(static fn($v) => [is_numeric($v) ? $v + 0 : null, format_price($v, $currency)], $cells);
         $rows[] = array_merge([(string) $r['name'], (string) ($link_by_name[$r['name']] ?? '')], $cells);
     }

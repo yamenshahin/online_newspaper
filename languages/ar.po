@@ -2025,6 +2025,44 @@ msgstr "%s ر.س"
 msgid "%s US dollars"
 msgstr "%s دولار أمريكي"
 
+#. translators: %s: amount
+#: inc/cars/helpers.php
+#, php-format
+msgid "%s euros"
+msgstr "%s يورو"
+
+#. translators: %s: amount
+#: inc/cars/helpers.php
+#, php-format
+msgid "%s pounds sterling"
+msgstr "%s جنيه إسترليني"
+
+#. translators: %s: amount
+#: inc/cars/helpers.php
+#, php-format
+msgid "%s UAE dirhams"
+msgstr "%s درهم إماراتي"
+
+#: inc/cars/helpers.php
+msgid "Saudi riyal"
+msgstr "ريال سعودي"
+
+#: inc/cars/helpers.php
+msgid "US dollar"
+msgstr "دولار أمريكي"
+
+#: inc/cars/helpers.php
+msgid "Euro"
+msgstr "يورو"
+
+#: inc/cars/helpers.php
+msgid "Pound sterling"
+msgstr "جنيه إسترليني"
+
+#: inc/cars/helpers.php
+msgid "UAE dirham"
+msgstr "درهم إماراتي"
+
 #. translators: %s: number of cars
 #: inc/cars/helpers.php:403
 #, php-format

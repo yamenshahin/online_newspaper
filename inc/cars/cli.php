@@ -6,6 +6,7 @@
  *   wp cars import-pack <file> [...]          import a pack written by the staging site's export
  *   wp cars apply-keep <keep-file> [...]      restore the old descriptions / SEO fields; write the 301 map
  *   wp cars paths                             rebuild the nested URLs (_car_path)
+ *   wp cars prices <list> [--dry-run]         set prices and currencies from a price list; reports every difference
  *
  * Loaded only under WP-CLI (functions.php). Packs are NDJSON: attachments, terms (parents first), posts
  * with every raw meta row and term relationships, options. Objects are matched by stable keys -
@@ -59,6 +60,8 @@ final class Car_Directory_CLI
     private string $pack_prefix = ''; // meta-key prefix used in the pack (header), mapped to _car_
     private array $pack_header = [];  // the pack's header record (selection, callback, token)
     private bool $keep_text = false;
+    /** @var resource|null report file of `prices` */
+    private $price_report = null;
 
     // ===================================================================== purge
 
@@ -1754,6 +1757,326 @@ final class Car_Directory_CLI
         }
         flush_rewrite_rules(false);
         $this->line(sprintf('[COMPLETED] paths | written %d | unchanged %d | without parent %d | duplicates %d', $r['written'], $r['unchanged'], count($r['missing']), count($r['duplicates'])));
+    }
+
+    // ===================================================================== prices
+
+    /**
+     * Set the prices of the directory from a price list: each car's price, currency, price text and own price
+     * table; each model year's price table and lowest / highest price (from its trims); the stored price lists
+     * of origins, makes and models. Objects are matched by their directory path (_car_path, else the path they
+     * were imported from). Only what differs is written, and every difference goes to a report file with the
+     * old and the new value - in the dry run too. Objects the list does not name are left alone, and so are
+     * the fields a record does not carry.
+     *
+     * The list is NDJSON, one object per line:
+     *   {"path": "...", "kind": "car",  "price": 39185, "currency": "USD", "note": "...", "starting_from": true,
+     *    "vat_included": null, "table": [{"name": "LE", "price": 39185}]}
+     *   {"path": "...", "kind": "year", "table": [{"name": "LE", "price": 39185}]}
+     *   {"path": "...", "kind": "term", "heading": "...", "header": ["...", "..."], "year": 2025,
+     *    "rows": [{"name": "LE", "price": 39185, "currency": "USD"}]}    (or price_min / price_max per row)
+     *
+     * ## OPTIONS
+     *
+     * <file>
+     * : The price list (NDJSON).
+     *
+     * [--report=<file>]
+     * : Where the differences are written (NDJSON). Default: tmp/cars-prices-changes.ndjson
+     *
+     * [--dry-run]
+     * : Compare and report only; nothing is written to the database.
+     *
+     * ## EXAMPLES
+     *
+     *     wp cars prices tmp/prices.ndjson --dry-run
+     *     nohup wp cars prices tmp/prices.ndjson > tmp/logs/prices.log 2>&1 &
+     *
+     * @when after_wp_load
+     */
+    public function prices($args, $assoc): void
+    {
+        global $wpdb;
+        $this->unbuffer();
+        $file = (string) ($args[0] ?? '');
+        if (!is_readable($file)) {
+            WP_CLI::error("cannot read {$file}");
+        }
+        $dry = (bool) WP_CLI\Utils\get_flag_value($assoc, 'dry-run', false);
+        $report = (string) ($assoc['report'] ?? $this->tmp_dir() . 'cars-prices-changes.ndjson');
+        $this->price_report = fopen($report, 'wb');
+        if (!$this->price_report) {
+            WP_CLI::error("cannot write {$report}");
+        }
+        $this->speed_up();
+
+        // directory path => object; the imported-from path is the fallback (slugs that were renamed on import)
+        $path_of = static fn(string $url): string => trim(rawurldecode((string) (wp_parse_url($url, PHP_URL_PATH) ?: $url)), '/');
+        $posts = [];
+        $by_path = $by_source = ['car' => [], 'year' => [], 'term' => []]; // kind => path => key in $posts
+        foreach ($wpdb->get_results("SELECT p.ID id, p.post_type type, p.post_title title, m.meta_key k, m.meta_value v FROM {$wpdb->posts} p
+            JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key IN ('" . CAR_PATH_META . "', '" . self::SOURCE_URL . "')
+            WHERE p.post_type IN ('car', 'car_model_year') AND p.post_status NOT IN ('trash', 'auto-draft')") as $r) {
+            $key = 'post:' . $r->id;
+            $what = $r->type === 'car' ? 'car' : 'year';
+            $posts[$key] ??= ['id' => (int) $r->id, 'what' => $what, 'title' => $r->title, 'path' => ''];
+            if ($r->k === CAR_PATH_META) {
+                $posts[$key]['path'] = trim($r->v, '/');
+                $by_path[$what][trim(rawurldecode($r->v), '/')] = $key;
+            } else {
+                $by_source[$what][$path_of($r->v)] = $key;
+            }
+        }
+        foreach ($wpdb->get_results("SELECT t.term_id id, t.name title, m.meta_key k, m.meta_value v FROM {$wpdb->terms} t
+            JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id AND tt.taxonomy IN ('car_origin', 'car_make')
+            JOIN {$wpdb->termmeta} m ON m.term_id = t.term_id AND m.meta_key IN ('" . CAR_PATH_META . "', '" . self::SOURCE_URL . "')") as $r) {
+            $key = 'term:' . $r->id;
+            $posts[$key] ??= ['id' => (int) $r->id, 'what' => 'term', 'title' => $r->title, 'path' => ''];
+            if ($r->k === CAR_PATH_META) {
+                $posts[$key]['path'] = trim($r->v, '/');
+                $by_path['term'][trim(rawurldecode($r->v), '/')] = $key;
+            } else {
+                $by_source['term'][$path_of($r->v)] = $key;
+            }
+        }
+        $total = 0;
+        foreach ($this->ndjson($file) as $unused) {
+            ++$total;
+        }
+        $this->line(sprintf('[Prices] %s%s records in the list | on this site: %s cars, %s model years, %s terms',
+            $dry ? 'DRY RUN | ' : '', number_format($total),
+            number_format(count(array_filter($posts, static fn($o) => $o['what'] === 'car'))),
+            number_format(count(array_filter($posts, static fn($o) => $o['what'] === 'year'))),
+            number_format(count(array_filter($posts, static fn($o) => $o['what'] === 'term')))));
+
+        $new_price = []; // car id => price after this run (for the model years' lowest / highest)
+        $seen = [];
+        $n = 0;
+        $this->begin($dry);
+        foreach ($this->ndjson($file) as $rec) {
+            ++$n;
+            $path = trim(rawurldecode((string) ($rec['path'] ?? '')), '/');
+            $kind = (string) ($rec['kind'] ?? '');
+            if (!isset($by_path[$kind])) {
+                WP_CLI::error("line {$n}: unknown kind '{$kind}'");
+            }
+            $key = $by_path[$kind][$path] ?? $by_source[$kind][$path] ?? '';
+            $o = $posts[$key] ?? null;
+            if (!$o) {
+                $other = '';
+                foreach (array_diff(['car', 'year', 'term'], [$kind]) as $k) {
+                    $other = $other ?: (isset($by_path[$k][$path]) || isset($by_source[$k][$path]) ? $k : '');
+                }
+                $this->bump($other ? 'other_kind_here' : 'not_on_this_site');
+                $this->price_log(['status' => $other ? "is a {$other} here" : 'not on this site', 'kind' => $kind, 'path' => $path]);
+            } else {
+                $seen[$key] = true;
+                $changed = match ($kind) {
+                    'car' => $this->prices_car($o, $rec, $dry, $new_price),
+                    'year' => $this->prices_table($o, $rec, $dry),
+                    default => $this->prices_term($o, $rec, $dry),
+                };
+                $this->bump($changed ? "{$kind}s_changed" : "{$kind}s_same");
+            }
+            if ($n % 200 === 0 && !$dry) {
+                $this->commit($dry);
+                $this->begin($dry);
+            }
+            $this->progress('[Prices]', 'records', $n, $total, 1000);
+        }
+
+        // lowest / highest price of every model year, from its trims as they are after this run
+        $price = $new_price;
+        foreach ($wpdb->get_results("SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id AND p.post_type = 'car' WHERE m.meta_key = 'price'", ARRAY_N) as [$id, $v]) {
+            $price[(int) $id] ??= is_numeric($v) ? $v + 0 : null;
+        }
+        $years = array_filter($posts, static fn($o) => $o['what'] === 'year');
+        $y = 0;
+        foreach ($years as $key => $o) {
+            $trims = array_filter(array_map('intval', (array) get_post_meta($o['id'], 'trims', true)));
+            $amounts = array_filter(array_map(static fn(int $t) => $price[$t] ?? null, $trims), static fn($v) => is_numeric($v) && $v > 0);
+            if (!$amounts) {
+                $amounts = array_filter(array_column((array) get_field('price_table', $o['id']) ?: [], 'price'), static fn($v) => is_numeric($v) && $v > 0);
+            }
+            $changed = false;
+            foreach (['price_min' => $amounts ? min($amounts) : null, 'price_max' => $amounts ? max($amounts) : null] as $field => $want) {
+                $changed = $this->price_field($o, $field, $want, $dry) || $changed;
+            }
+            if ($changed) {
+                $this->bump('year_ranges_changed');
+            }
+            if (++$y % 200 === 0 && !$dry) {
+                $this->commit($dry);
+                $this->begin($dry);
+            }
+        }
+        $this->commit($dry);
+        foreach (array_diff_key($posts, $seen) as $o) {
+            $this->bump("{$o['what']}s_not_in_the_list");
+            $this->price_log(['status' => 'not in the list', 'kind' => $o['what'], 'path' => $o['path'], 'title' => $o['title']]);
+        }
+        fclose($this->price_report);
+        if (!$dry) {
+            update_option('car_directory_data_version', (string) time());
+        }
+        $this->line("[Prices] every difference: {$report}");
+        $this->report($dry ? 'DRY RUN' : 'COMPLETED', 'prices', $dry ? '' : 'next: wp litespeed-purge all');
+    }
+
+    /**
+     * A car: price, currency (only with a price), price text, "starts from", VAT flag, own price table.
+     * Only the fields the record carries are set; the others stay as they are.
+     */
+    private function prices_car(array $o, array $rec, bool $dry, array &$new_price): bool
+    {
+        $changed = false;
+        if (array_key_exists('price', $rec)) {
+            $price = is_numeric($rec['price']) && $rec['price'] > 0 ? $rec['price'] + 0 : null;
+            $new_price[$o['id']] = $price;
+            $changed = $this->price_field($o, 'price', $price, $dry);
+            if ($price !== null) {
+                $changed = $this->price_field($o, 'price_currency', car_currency_code($rec['currency'] ?? ''), $dry) || $changed;
+            }
+        }
+        if (array_key_exists('note', $rec)) {
+            $changed = $this->price_field($o, 'price_note', trim((string) $rec['note']), $dry) || $changed;
+        }
+        foreach (['starting_from' => 'price_is_starting_from', 'vat_included' => 'vat_included'] as $key => $field) {
+            if (array_key_exists($key, $rec)) {
+                $changed = $this->price_field($o, $field, !empty($rec[$key]), $dry) || $changed;
+            }
+        }
+        return $this->prices_table($o, $rec, $dry) || $changed;
+    }
+
+    /** The price table (repeater `price_table`: trim_name, price) of a car or a model year. */
+    private function prices_table(array $o, array $rec, bool $dry): bool
+    {
+        $rows = static function ($table): array {
+            $out = [];
+            foreach (is_array($table) ? $table : [] as $r) {
+                $name = trim((string) ($r['trim_name'] ?? $r['name'] ?? ''));
+                $price = is_numeric($r['price'] ?? null) ? $r['price'] + 0 : null;
+                if ($name !== '' || $price !== null) {
+                    $out[] = ['trim_name' => $name, 'price' => $price];
+                }
+            }
+            return $out;
+        };
+        if (!array_key_exists('table', $rec)) {
+            return false;
+        }
+        $old = $rows(get_field('price_table', $o['id']));
+        $new = $rows($rec['table']);
+        if ($this->same_rows($old, $new)) {
+            return false;
+        }
+        $text = static fn(array $t): string => implode(' | ', array_map(static fn($r) => trim($r['trim_name'] . ' ' . ($r['price'] === null ? '-' : format_number($r['price']))), $t));
+        $this->price_log(['status' => 'changed', 'field' => 'price_table', 'old' => $text($old), 'new' => $text($new)] + $this->price_ref($o));
+        if (!$dry) {
+            update_field('price_table', array_map(static fn($r) => ['trim_name' => $r['trim_name'], 'price' => $r['price'] ?? ''], $new), $o['id']);
+        }
+        return true;
+    }
+
+    /** The stored price list of an origin / make / model term (`_car_price_table`); no rows = no stored list. */
+    private function prices_term(array $o, array $rec, bool $dry): bool
+    {
+        $norm = static function ($data): array {
+            $rows = [];
+            foreach (is_array($data['rows'] ?? null) ? $data['rows'] : [] as $r) {
+                $row = ['name' => trim((string) ($r['name'] ?? ''))];
+                foreach (['price', 'price_min', 'price_max'] as $k) {
+                    if (array_key_exists($k, $r)) {
+                        $row[$k] = is_numeric($r[$k]) ? $r[$k] + 0 : null;
+                    }
+                }
+                if (!empty($r['currency'])) {
+                    $row['currency'] = car_currency_code($r['currency']);
+                }
+                if ($row['name'] !== '') {
+                    $rows[] = $row;
+                }
+            }
+            return $rows ? ['heading' => trim((string) ($data['heading'] ?? '')), 'header' => array_map('strval', (array) ($data['header'] ?? [])),
+                'year' => is_numeric($data['year'] ?? null) ? (int) $data['year'] : null, 'rows' => $rows] : [];
+        };
+        $old = $norm(json_decode((string) get_term_meta($o['id'], '_car_price_table', true), true));
+        $new = $norm($rec);
+        $same = fn(array $a, array $b): bool => !$a === !$b && (!$b || (array_diff_key($a, ['rows' => 1]) == array_diff_key($b, ['rows' => 1]) && $this->same_rows($a['rows'], $b['rows'])));
+        if ($same($old, $new)) {
+            return false;
+        }
+        // a row that only gains the site's own currency reads the same: stored, but not a difference to report
+        $plain = static function (array $d): array {
+            foreach ($d['rows'] ?? [] as $i => $r) {
+                if (($r['currency'] ?? '') === CAR_BASE_CURRENCY) {
+                    unset($d['rows'][$i]['currency']);
+                }
+            }
+            return $d;
+        };
+        $visible = !$same($plain($old), $plain($new));
+        if ($visible) {
+            $text = static fn(array $d): string => $d ? $d['heading'] . ': ' . implode(' | ', array_map(static function ($r) {
+                $amount = array_key_exists('price_min', $r) ? format_number($r['price_min'] ?? '-') . ' - ' . format_number($r['price_max'] ?? '-') : format_number($r['price'] ?? '-');
+                return trim("{$r['name']} {$amount} " . ($r['currency'] ?? ''));
+            }, $d['rows'])) : '';
+            $this->price_log(['status' => 'changed', 'field' => 'price list', 'old' => $text($plain($old)), 'new' => $text($plain($new))] + $this->price_ref($o));
+        } else {
+            $this->bump('term_rows_given_their_currency');
+        }
+        if (!$dry) {
+            $new ? update_term_meta($o['id'], '_car_price_table', wp_slash(wp_json_encode($new, JSON_UNESCAPED_UNICODE)))
+                : delete_term_meta($o['id'], '_car_price_table');
+        }
+        return $visible;
+    }
+
+    /**
+     * One ACF field of a post: write $want when it differs from what is stored. Switches compare as on / off,
+     * amounts as numbers (null = no amount), the rest as text.
+     */
+    private function price_field(array $o, string $field, $want, bool $dry): bool
+    {
+        $old = get_post_meta($o['id'], $field, true);
+        if (in_array($field, ['price_is_starting_from', 'vat_included'], true)) {
+            $was = $old === '1' || $old === 1 || $old === true;
+            [$same, $store, $from, $to] = [(bool) $want === $was, $want ? 1 : 0, $was ? 'yes' : 'no', $want ? 'yes' : 'no'];
+        } elseif (in_array($field, ['price', 'price_min', 'price_max'], true)) {
+            $same = $want === null ? !is_numeric($old) : (is_numeric($old) && (float) $old === (float) $want);
+            [$store, $from, $to] = [$want ?? '', is_numeric($old) ? format_number($old) : '', $want === null ? '' : format_number($want)];
+        } else {
+            [$same, $store, $from, $to] = [trim((string) $old) === (string) $want, (string) $want, trim((string) $old), (string) $want];
+        }
+        if ($same) {
+            return false;
+        }
+        $this->price_log(['status' => 'changed', 'field' => $field, 'old' => $from, 'new' => $to] + $this->price_ref($o));
+        if (!$dry) {
+            update_field($field, $store, $o['id']);
+        }
+        return true;
+    }
+
+    /** The same rows, in any order (the order alone is not a difference worth a write). */
+    private function same_rows(array $a, array $b): bool
+    {
+        $key = static fn(array $rows): array => array_map(static fn($r) => wp_json_encode($r), $rows);
+        [$a, $b] = [$key($a), $key($b)];
+        sort($a);
+        sort($b);
+        return $a === $b;
+    }
+
+    private function price_ref(array $o): array
+    {
+        return ['kind' => $o['what'], 'id' => $o['id'], 'title' => $o['title'], 'path' => $o['path'], 'url' => car_directory_url($o['path'])];
+    }
+
+    private function price_log(array $row): void
+    {
+        fwrite($this->price_report, wp_json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
     }
 
     // ===================================================================== plumbing

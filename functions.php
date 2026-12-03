@@ -24,9 +24,10 @@ require_once $theme_inc . '/cars/helpers.php'; // car directory: display helpers
 require_once $theme_inc . '/cars/fields.php'; // car directory: Car_Spec_Renderer (ACF group -> spec sections)
 require_once $theme_inc . '/cars/compare.php'; // car comparison section: picker lists, REST routes, the side-by-side table
 require_once $theme_inc . '/cars/highlights.php'; // cars of the week section: the weekly pick and its cards
+require_once $theme_inc . '/cars/admin.php'; // car edit forms: currency dropdown from car_currencies(), no fixed currency sign
 require_once get_stylesheet_directory() . '/inc/cars.php';
 if (defined('WP_CLI') && WP_CLI) {
-	require_once $theme_inc . '/cars/cli.php'; // wp cars purge | import-pack | apply-keep | paths
+	require_once $theme_inc . '/cars/cli.php'; // wp cars purge | import-pack | apply-keep | paths | prices
 	require_once $theme_inc . '/faq-cli.php';  // wp faq convert | restore: old FAQ shortcodes → <details class="faq-item">
 	require_once $theme_inc . '/program-video-cli.php'; // wp program-video embed | restore: old video/tweet field → top of the content
 }

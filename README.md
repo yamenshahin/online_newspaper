@@ -40,7 +40,7 @@ An Arabic (RTL) news theme for Sharaka Online Newspaper, built as a child of `he
 | `video`       | Videos       | `/video/{id}/`          |                                                          |
 | `podcast`     | Podcasts     | `/podcast/{id}/`        | `podcast_reels` relationship → reels.                    |
 | `reel`        | Reels        | `/reel/{id}/`           | `parent_podcast` relationship → podcast.                 |
-| `car`         | Cars         | `/car-directory/…`      | Spec fields (power, torque, price in SAR, …) + filters.  |
+| `car`         | Cars         | `/car-directory/…`      | Spec fields (power, torque, price, …) + filters.         |
 
 ID-based permalinks are registered in `functions.php` (rewrite rules + `post_link` / `post_type_link` filters).
 
@@ -122,6 +122,8 @@ Each taxonomy's term map (id, name, parent, link, normalized name) is cached in 
 - Filters live in the URL as GET parameters. `assets/js/filters.js` updates the results over AJAX, without a full page reload.
 - The `cars` department term (slug `cars`) supplies the logo and accent color for all car screens.
 - Virtual pages (routed in `inc/cars/directory.php`, the main query stays the car archive): `/car-directory/prices/<range>/` (`price-range.php`) and `/car-directory/brands/` (`car-brands.php`: every brand grouped by origin, opened by the «كل العلامات» tile).
+- Currencies: a car's price is in the currency stored on it (`price_currency`). `car_currencies()` in `inc/cars/helpers.php` is the only list of them: the dropdown of the car edit form (`inc/cars/admin.php`), every printed price (`format_price()`) and the riyal-only figures read it. Budget pages, the price filter and the weekly picks are in riyals and leave out cars priced in another currency (`car_foreign_price_ids()`). A new currency is one more line in `car_currencies()` plus its Arabic in `languages/ar.po`.
+- `wp cars prices <list> [--dry-run]` sets prices and currencies from a price list (cars, model years, the stored price lists of origins / makes / models) and writes every difference to a report file.
 
 ### Site search (`inc/site-search.php`)
 

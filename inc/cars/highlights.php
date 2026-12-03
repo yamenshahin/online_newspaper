@@ -69,7 +69,7 @@ function get_car_highlight_ids(int $count = CAR_HIGHLIGHTS_COUNT): array
             $priced[] = (int) $id;
         }
     }
-    $priced = array_diff($priced, car_usd_ids()); // riyal prices only, as on the budget pages
+    $priced = array_diff($priced, car_foreign_price_ids()); // riyal prices only, as on the budget pages
     foreach ([$with_photo, $priced] as $preferred) {
         $narrowed = array_values(array_intersect($ids, $preferred));
         if (count($narrowed) >= $count * 3) {

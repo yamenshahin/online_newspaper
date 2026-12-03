@@ -181,8 +181,8 @@ function query_cars_directory(array $args = []): WP_Query
         $query_args['meta_query'] = $meta_query;
     }
     if (isset($state['ranges']['price'])) {
-        // the price range is in riyals: leave out the trims priced in USD, as the budget pages do
-        $query_args['post__not_in'] = car_usd_ids();
+        // the price range is in riyals: leave out the trims priced in another currency, as the budget pages do
+        $query_args['post__not_in'] = car_foreign_price_ids();
     }
 
     return new WP_Query($query_args);

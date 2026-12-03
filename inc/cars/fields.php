@@ -52,7 +52,7 @@ final class Car_Spec_Renderer
     public function __construct($object_id)
     {
         $this->object_id = $object_id;
-        $this->currency = is_numeric($object_id) ? car_currency((int) $object_id) : 'SAR';
+        $this->currency = is_numeric($object_id) ? car_currency((int) $object_id) : CAR_BASE_CURRENCY;
     }
 
     /**

@@ -32,11 +32,11 @@ while (have_posts()):
     $pics = car_gallery_images($year_id);
 
     // Price range of the year (price_min / price_max) in the currency of its priced trims (of its first trim
-    // when none has a price, SAR when it has no trims).
+    // when none has a price, the site's own when it has no trims).
     $price_min = get_field('price_min', $year_id);
     $price_max = get_field('price_max', $year_id);
     $priced = array_values(array_filter($trims, static fn(WP_Post $car): bool => (float) get_post_meta($car->ID, 'price', true) > 0)) ?: $trims;
-    $currency = $priced ? car_currency($priced[0]->ID) : 'SAR';
+    $currency = $priced ? car_currency($priced[0]->ID) : CAR_BASE_CURRENCY;
     $price_range = '';
     if (is_numeric($price_min) && $price_min > 0 && is_numeric($price_max) && $price_max > $price_min) {
         $price_range = car_pill(format_number($price_min) . ' – ' . format_price($price_max, $currency), '', 'primary', __('Prices from', 'hello-elementor-child'));
