@@ -98,7 +98,7 @@ The `department_sections` field ("Department Layout Engine") is attached to **th
 | `front-page.php`                 | Renders the homepage Layout Engine.                                                              |
 | `taxonomy-department.php`        | Renders the department's Layout Engine. `?view={post_type}` switches to one post type, paginated. Taxonomy query args (`?geographic=…`) filter the sections. |
 | `taxonomy-{entity}.php`          | `geographic`, `government_entity`, `private_entity`, `international_entity`, `speaker_influencer`, `event`, `post_editor`: a profile header followed by the **homepage** Layout Engine, filtered to that term. Layouts in `get_term_archive_skip_layouts()` are skipped. |
-| `single.php`, `single-podcast.php`, `single-reel.php`, `single-car.php` | Single views.                                          |
+| `single.php`, `single-podcast.php`, `single-reel.php`, `single-car.php` | Single views. A published news post carries the «Ask your AI assistant about this story» bar under its byline (`inc/ai-bar.php`): four plain links that open ChatGPT, Google's AI Mode (the Gemini button), Claude and Grok with a ready prompt (the story's title, its address, a request to sum it up and name the newspaper as the source). The bar is in the department's colour, with a white or dark label, whichever reads on it; the pills carry the assistants' marks (`assets/images/ai/*.svg`, from `@lobehub/icons-static-svg` 1.107.0, MIT). |
 | `archive-car.php`                | Cars directory (wraps `cars_section`).                                                           |
 | `search.php`                     | Results for every `?s=` request, including `?s=…&post_type=…`. See *Site search* below.          |
 

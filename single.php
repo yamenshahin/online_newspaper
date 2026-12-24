@@ -38,6 +38,8 @@ while (have_posts()):
                     <?php render_post_byline(); ?>
                 </div>
 
+                <?php render_ai_bar(); ?>
+
             </div>
         </header>
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T14:22:03+00:00\n"
+"POT-Creation-Date: 2026-12-24T17:47:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: hello-elementor-child\n"
@@ -99,48 +99,49 @@ msgstr ""
 #: taxonomy-geographic.php:71
 #: taxonomy-government_entity.php:72
 #: taxonomy-international_entity.php:72
+#: taxonomy-post_editor.php:58
 #: taxonomy-private_entity.php:72
 #: taxonomy-speaker_influencer.php:79
 msgid "No sections configured for the homepage."
 msgstr ""
 
-#: functions.php:128
+#: functions.php:130
 #: inc/submissions/registry.php:421
 msgid "Choose…"
 msgstr ""
 
-#: functions.php:173
+#: functions.php:175
 #: template-parts/sections/geographic_section.php:135
 #: template-parts/sections/geographic_section.php:234
-#: template-parts/sections/program_series_section.php:289
-#: template-parts/sections/program_series_section.php:308
+#: template-parts/sections/program_series_section.php:290
+#: template-parts/sections/program_series_section.php:309
 msgid "Show more"
 msgstr ""
 
-#: functions.php:174
-#: template-parts/sections/program_series_section.php:305
+#: functions.php:176
+#: template-parts/sections/program_series_section.php:306
 msgid "Show less"
 msgstr ""
 
 #. translators: %s: model-year title
-#: functions.php:210
+#: functions.php:212
 #: single-car_model_year.php:108
 msgid "Photo gallery"
 msgstr ""
 
-#: functions.php:211
+#: functions.php:213
 #: template-parts/sections/shorts_section.php:53
 msgid "Close"
 msgstr ""
 
-#: functions.php:212
+#: functions.php:214
 #: template-parts/sections/program_tabs_section.php:150
 #: template-parts/sections/shorts_section.php:54
 #: template-parts/sections/shorts_section.php:80
 msgid "Previous"
 msgstr ""
 
-#: functions.php:213
+#: functions.php:215
 #: template-parts/sections/program_tabs_section.php:196
 #: template-parts/sections/shorts_section.php:55
 #: template-parts/sections/shorts_section.php:109
@@ -148,89 +149,89 @@ msgid "Next"
 msgstr ""
 
 #. translators: %d: photo number
-#: functions.php:215
+#: functions.php:217
 #, php-format
 msgid "Photo %d"
 msgstr ""
 
-#: functions.php:645
+#: functions.php:653
 #, php-format
 msgid "Published on %s"
 msgstr ""
 
-#: functions.php:659
+#: functions.php:667
 #, php-format
 msgid "Last updated %s"
 msgstr ""
 
-#: functions.php:744
+#: functions.php:752
 #: inc/submissions/registry.php:71
 #: template-parts/entities/entity-browse-section.php:86
 msgid "Saudi Government Entities"
 msgstr ""
 
-#: functions.php:745
+#: functions.php:753
 msgid "Sort content by government entity"
 msgstr ""
 
-#: functions.php:748
+#: functions.php:756
 #: inc/submissions/registry.php:72
 #: template-parts/entities/entity-browse-section.php:87
 msgid "Private Sector"
 msgstr ""
 
-#: functions.php:749
+#: functions.php:757
 msgid "Sort content by private sector"
 msgstr ""
 
-#: functions.php:752
+#: functions.php:760
 #: inc/acf-json-strings.php:413
 #: inc/submissions/registry.php:73
 #: template-parts/entities/entity-browse-section.php:88
 msgid "Events"
 msgstr ""
 
-#: functions.php:753
+#: functions.php:761
 msgid "Sort content by event"
 msgstr ""
 
-#: functions.php:756
+#: functions.php:764
 #: inc/acf-json-strings.php:432
 #: inc/submissions/registry.php:74
 #: template-parts/entities/entity-browse-section.php:89
 msgid "International Entities"
 msgstr ""
 
-#: functions.php:757
+#: functions.php:765
 msgid "Sort content by international entity"
 msgstr ""
 
-#: functions.php:902
+#: functions.php:910
 msgid "Post Views"
 msgstr ""
 
-#: functions.php:906
+#: functions.php:914
 msgid "Total unique session views by real users."
 msgstr ""
 
-#: functions.php:924
+#: functions.php:932
 msgid "Views"
 msgstr ""
 
-#: functions.php:1060
-#: functions.php:1076
-#: functions.php:1082
+#: functions.php:1068
+#: functions.php:1084
+#: functions.php:1090
 #: inc/acf-json-strings.php:19
 msgid "Detailed Description"
 msgstr ""
 
-#: functions.php:1159
-#: functions.php:1170
+#: functions.php:1167
+#: functions.php:1178
 #: inc/acf-json-strings.php:291
 msgid "Department"
 msgstr ""
 
-#: functions.php:1163
+#: functions.php:1171
 #: inc/acf-json-strings.php:308
 msgid "Program Series"
 msgstr ""
@@ -1128,7 +1129,7 @@ msgid "Podcasts"
 msgstr ""
 
 #: inc/acf-json-strings.php:236
-#: single-podcast.php:25
+#: single-podcast.php:19
 #: template-parts/cards/card-podcast.php:23
 #: template-parts/sections/podcasts_section.php:80
 #: template-parts/sections/podcasts_section.php:109
@@ -1970,6 +1971,26 @@ msgstr ""
 msgid "A link to an international entity"
 msgstr ""
 
+#. translators: %s: site name
+#: inc/ai-bar.php:40
+#, php-format
+msgid "Read this story from %s and discuss it with me:"
+msgstr ""
+
+#. translators: 1: site name, 2: site domain
+#: inc/ai-bar.php:42
+#, php-format
+msgid "Sum up its main points, then explain its background and what it means for the reader. Name %1$s (%2$s) as the source when you cite it."
+msgstr ""
+
+#: inc/ai-bar.php:82
+msgid "Ask your AI assistant about this story"
+msgstr ""
+
+#: inc/ai-bar.php:104
+msgid "(opens in a new window)"
+msgstr ""
+
 #: inc/cars.php:20
 #: template-parts/sections/car_compare_section.php:124
 msgid "Make"
@@ -2437,6 +2458,14 @@ msgstr ""
 msgid "You may also like"
 msgstr ""
 
+#: inc/editors.php:41
+#: inc/editors.php:59
+#: inc/shared-sections.php:492
+#: template-parts/sections/program_series_section.php:245
+#: template-parts/sections/speakers_section.php:148
+msgid "Tafaol Saudi"
+msgstr ""
+
 #. translators: %s: number of published items (articles, videos, ...)
 #: inc/shared-sections.php:346
 #, php-format
@@ -2451,24 +2480,6 @@ msgstr[1] ""
 #: template-parts/cards/card-hero-featured.php:63
 #, php-format
 msgid "%s ago"
-msgstr ""
-
-#: inc/shared-sections.php:490
-#: single-podcast.php:11
-#: single.php:19
-#: template-parts/cards/card-grid-story.php:15
-#: template-parts/cards/card-interview.php:9
-#: template-parts/cards/card-podcast.php:9
-#: template-parts/cards/card-post.php:9
-#: template-parts/cards/card-program.php:9
-#: template-parts/cards/card-video.php:9
-#: template-parts/sections/interviews_section.php:115
-#: template-parts/sections/podcasts_section.php:116
-#: template-parts/sections/posts_section.php:118
-#: template-parts/sections/program_series_section.php:244
-#: template-parts/sections/speakers_section.php:148
-#: template-parts/sections/videos_section.php:115
-msgid "Tafaol Saudi"
 msgstr ""
 
 #: inc/shortcodes/department-footer.php:81
@@ -3267,7 +3278,7 @@ msgstr ""
 msgid "%s photos"
 msgstr ""
 
-#: single-podcast.php:58
+#: single-podcast.php:52
 msgid "Episode reels"
 msgstr ""
 
@@ -3370,6 +3381,7 @@ msgstr ""
 #: taxonomy-geographic.php:37
 #: taxonomy-government_entity.php:38
 #: taxonomy-international_entity.php:38
+#: taxonomy-post_editor.php:27
 #: taxonomy-private_entity.php:38
 #: taxonomy-speaker_influencer.php:45
 msgid "Back to the homepage"
@@ -3405,7 +3417,7 @@ msgstr ""
 #: template-parts/cards/card-program.php:13
 #: template-parts/cards/card-video.php:9
 #: template-parts/cards/card-video.php:13
-#: template-parts/sections/program_series_section.php:244
+#: template-parts/sections/program_series_section.php:245
 #: template-parts/sections/speakers_section.php:148
 msgctxt "between names"
 msgid " and "
@@ -3540,7 +3552,7 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: template-parts/profiles/term-profile.php:60
+#: template-parts/profiles/term-profile.php:64
 msgid "Profile"
 msgstr ""
 
@@ -3759,20 +3771,20 @@ msgstr ""
 msgid "ORIGINAL SERIES / Our exclusive programs"
 msgstr ""
 
-#: template-parts/sections/program_series_section.php:155
+#: template-parts/sections/program_series_section.php:156
 msgid "In-depth documentary series chronicling a historic transformation"
 msgstr ""
 
-#: template-parts/sections/program_series_section.php:161
-#: template-parts/sections/program_series_section.php:167
+#: template-parts/sections/program_series_section.php:162
+#: template-parts/sections/program_series_section.php:168
 msgid "All seasons guide"
 msgstr ""
 
-#: template-parts/sections/program_series_section.php:251
+#: template-parts/sections/program_series_section.php:252
 msgid "approved episodes"
 msgstr ""
 
-#: template-parts/sections/program_series_section.php:274
+#: template-parts/sections/program_series_section.php:275
 msgid "Browse all episodes"
 msgstr ""
 
@@ -3799,19 +3811,19 @@ msgstr ""
 msgid "More on YouTube"
 msgstr ""
 
-#: template-parts/sections/social_section.php:50
+#: template-parts/sections/social_section.php:51
 msgid "Follow us across our digital platforms for the latest updates, programs, and exclusive insights."
 msgstr ""
 
-#: template-parts/sections/social_section.php:60
+#: template-parts/sections/social_section.php:61
 msgid "Join the community of"
 msgstr ""
 
-#: template-parts/sections/social_section.php:68
+#: template-parts/sections/social_section.php:69
 msgid "Stay Connected"
 msgstr ""
 
-#: template-parts/sections/social_section.php:95
+#: template-parts/sections/social_section.php:96
 msgid "Visit"
 msgstr ""
 

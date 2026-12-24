@@ -17,6 +17,7 @@ require_once $theme_inc . '/department-context.php';
 require_once $theme_inc . '/shortcodes/department-footer.php';
 require_once $theme_inc . '/taxonomy-helpers.php';
 require_once $theme_inc . '/editors.php'; // editors: byline of single views, the newsroom's editor for items without one
+require_once $theme_inc . '/ai-bar.php'; // news articles: "discuss this story with AI" links under the byline
 require_once $theme_inc . '/section-grid.php'; // posts/interviews/videos/podcasts/program tabs sections: 1 + 4 featured grid
 require_once $theme_inc . '/shared-sections.php'; // site-wide sections: header, most read / watched, editors' picks, opinion, archive row
 require_once $theme_inc . '/youtube-shorts.php'; // short videos section: the channel's Shorts feed

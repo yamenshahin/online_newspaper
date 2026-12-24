@@ -3871,3 +3871,23 @@ msgstr[5] "%s مادة"
 #, php-format
 msgid "%s this week"
 msgstr "%s هذا الأسبوع"
+
+#: inc/ai-bar.php
+msgid "Ask your AI assistant about this story"
+msgstr "اسأل مساعدك الذكي عن هذا الخبر"
+
+#: inc/ai-bar.php
+msgid "(opens in a new window)"
+msgstr "(يفتح في نافذة جديدة)"
+
+#. translators: %s: site name
+#: inc/ai-bar.php
+#, php-format
+msgid "Read this story from %s and discuss it with me:"
+msgstr "اقرأ هذا الخبر من صحيفة %s وناقشه معي:"
+
+#. translators: 1: site name, 2: site domain
+#: inc/ai-bar.php
+#, php-format
+msgid "Sum up its main points, then explain its background and what it means for the reader. Name %1$s (%2$s) as the source when you cite it."
+msgstr "لخّص أهم ما جاء فيه، ثم اشرح خلفيته وما يعنيه للقارئ. واذكر صحيفة %1$s (%2$s) مصدرًا للخبر عند الاستشهاد به."
