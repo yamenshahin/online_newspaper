@@ -179,6 +179,35 @@ function is_team_editor_clause(array $clause, WP_Term $team): bool
 }
 
 /**
+ * The newsroom's editor is what an item without an editor gets, so there is nothing to tick: it is left out of
+ * the Editors box on the edit screen and in Quick Edit ("All Editors", "Most Used" and the parent list alike).
+ * It stays on the Editors screen itself, where its profile is filled in, and a post's own editors are listed
+ * as they are.
+ */
+function hide_team_editor_from_editor_boxes(array $args, $taxonomies): array
+{
+    static $resolving = false; // finding the term runs a term query, which comes back through this filter
+
+    if ($resolving || !is_admin() || (array) $taxonomies !== ['post_editor'] || !empty($args['object_ids']) || !empty($args['include'])) {
+        return $args;
+    }
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (!$screen || !in_array($screen->base, ['post', 'edit'], true)) {
+        return $args;
+    }
+
+    $resolving = true;
+    $team = get_team_editor();
+    $resolving = false;
+
+    if ($team) {
+        $args['exclude'] = array_merge(wp_parse_id_list($args['exclude'] ?? []), [(int) $team->term_id]);
+    }
+    return $args;
+}
+add_filter('get_terms_args', 'hide_team_editor_from_editor_boxes', 10, 2);
+
+/**
  * Departments holding items of the newsroom's editor (its own and the ones without an editor), sorted by name:
  * what get_departments_for_filter_term() returns for the other terms. That function lists the ids of a term's
  * items first, which here would be most of the site, so this asks each department whether it has one such item.
