@@ -379,6 +379,7 @@ function get_filterable_taxonomies(): array
 		'program_series',
 		'event',
 		'international_entity',
+		'post_editor',
 	];
 }
 
@@ -999,7 +1000,7 @@ function add_share_image_fallback($image): void
 	if (is_tax()) {
 		$term = get_queried_object();
 		// 'logo' first: program series keep an old taxonomy_image value from before that field was removed.
-		foreach (['logo', 'taxonomy_image', 'department_logo', 'image'] as $field) {
+		foreach (['logo', 'taxonomy_image', 'department_logo', 'image', 'photo'] as $field) {
 			$value = get_field($field, $term, false);
 			if ($image_id = (int) (is_array($value) ? ($value['ID'] ?? 0) : $value)) {
 				break;

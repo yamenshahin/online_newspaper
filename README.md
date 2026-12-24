@@ -55,7 +55,7 @@ ID-based permalinks are registered in `functions.php` (rewrite rules + `post_lin
 | `international_entity` | All content types    | International bodies (same metadata as government). Flat for now: no groups. |
 | `speaker_influencer` | All content types      | Public figures.                                                         |
 | `event`              | All content types      | Events with organizer and location groups.                              |
-| `post_editor`        | All content types      | Editor attribution. The optional `photo` is the writer's portrait beside opinion pieces. |
+| `post_editor`        | All content types      | Editor attribution. Each editor has a page (`/post_editor/{slug}/`). The optional `photo` is the writer's portrait beside opinion pieces and on that page. |
 | `program_series`     | `program`              | Groups programs into series.                                            |
 | `car_make` (make → model), `car_year`, `car_origin`, `body_type`, `fuel_type`, `transmission`, `drivetrain`, `car_feature` | `car` | Car directory facets. |
 
@@ -95,7 +95,7 @@ The `department_sections` field ("Department Layout Engine") is attached to **th
 | :------------------------------- | :----------------------------------------------------------------------------------------------- |
 | `front-page.php`                 | Renders the homepage Layout Engine.                                                              |
 | `taxonomy-department.php`        | Renders the department's Layout Engine. `?view={post_type}` switches to one post type, paginated. Taxonomy query args (`?geographic=…`) filter the sections. |
-| `taxonomy-{entity}.php`          | `geographic`, `government_entity`, `private_entity`, `international_entity`, `speaker_influencer`, `event`: a profile header followed by the **homepage** Layout Engine, filtered to that term. Layouts in `get_term_archive_skip_layouts()` are skipped. |
+| `taxonomy-{entity}.php`          | `geographic`, `government_entity`, `private_entity`, `international_entity`, `speaker_influencer`, `event`, `post_editor`: a profile header followed by the **homepage** Layout Engine, filtered to that term. Layouts in `get_term_archive_skip_layouts()` are skipped. |
 | `single.php`, `single-podcast.php`, `single-reel.php`, `single-car.php` | Single views.                                          |
 | `archive-car.php`                | Cars directory (wraps `cars_section`).                                                           |
 | `search.php`                     | Results for every `?s=` request, including `?s=…&post_type=…`. See *Site search* below.          |

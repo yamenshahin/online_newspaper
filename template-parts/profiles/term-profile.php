@@ -15,12 +15,16 @@ $back_label = $args['back_label'] ?? __('Back', 'hello-elementor-child');
 
 $acf_term_id = $term->taxonomy . '_' . $term->term_id;
 
-// Image (program series: their logo)
-$image_data = 'program_series' === $term->taxonomy
-    ? get_field('logo', $term)
-    : (get_field('taxonomy_image', $acf_term_id)
+// Image (program series: their logo; editors: their photo)
+if ('program_series' === $term->taxonomy) {
+    $image_data = get_field('logo', $term);
+} elseif ('post_editor' === $term->taxonomy) {
+    $image_data = get_field('photo', $term);
+} else {
+    $image_data = get_field('taxonomy_image', $acf_term_id)
         ?: get_field('taxonomy_image', $term)
-        ?: get_field('image', $acf_term_id));
+        ?: get_field('image', $acf_term_id);
+}
 
 $image_id = 0;
 $fallback_image_url = '';

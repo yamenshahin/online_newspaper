@@ -51,7 +51,7 @@
         "assign_terms": "edit_posts"
     },
     "public": 1,
-    "publicly_queryable": 0,
+    "publicly_queryable": 1,
     "hierarchical": 1,
     "show_ui": 1,
     "show_in_menu": 1,
@@ -79,5 +79,5 @@
     "meta_box_sanitize_cb": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793718969
+    "modified": 1798130525
 }

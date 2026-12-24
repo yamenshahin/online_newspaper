@@ -33,6 +33,7 @@ if ($department instanceof WP_Term) {
         'country',
         'city',
         'program_series',
+        'post_editor',
     ];
     foreach ($active_filters as $filter) {
         if (!empty($_GET[$filter])) {

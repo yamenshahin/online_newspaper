@@ -25,6 +25,7 @@ $series_filter_taxonomies = [
     'geographic',
     'event', // taxonomy archives set $_GET['event']
     'international_entity',
+    'post_editor',
 ];
 
 $active_filters = [];
