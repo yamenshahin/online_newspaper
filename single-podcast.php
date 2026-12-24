@@ -7,12 +7,6 @@ get_header();
 while (have_posts()):
 	the_post();
 
-	$editor_terms = get_the_terms(get_the_ID(), 'post_editor');
-	$display_author = __('Tafaol Saudi', 'hello-elementor-child');
-	if (!empty($editor_terms) && !is_wp_error($editor_terms)) {
-		$display_author = $editor_terms[0]->name;
-	}
-
 	$reels = get_field('podcast_reels');
 	if (!is_array($reels)) {
 		$reels = $reels ? [$reels] : [];
@@ -30,7 +24,7 @@ while (have_posts()):
 				<div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-gray-500">
 					<?php render_post_dates(); ?>
 					<span>&bull;</span>
-					<span><?php echo esc_html($display_author); ?></span>
+					<?php render_post_byline(); ?>
 				</div>
 			</div>
 		</header>

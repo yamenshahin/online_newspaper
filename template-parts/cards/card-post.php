@@ -6,7 +6,7 @@
 $card_label = '';
 if (is_tax('department')) {
     $editors = get_the_terms(get_the_ID(), 'post_editor');
-    $card_label = (!empty($editors) && !is_wp_error($editors)) ? implode(_x(' and ', 'between names', 'hello-elementor-child'), wp_list_pluck($editors, 'name')) : __('Tafaol Saudi', 'hello-elementor-child');
+    $card_label = (!empty($editors) && !is_wp_error($editors)) ? implode(_x(' and ', 'between names', 'hello-elementor-child'), wp_list_pluck($editors, 'name')) : get_team_editor_name();
 } elseif (is_archive() || is_home() || is_front_page() || is_search()) {
     $departments = get_the_terms(get_the_ID(), 'department');
     if (!empty($departments) && !is_wp_error($departments)) {

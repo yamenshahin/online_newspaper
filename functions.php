@@ -16,6 +16,7 @@ $theme_inc = get_stylesheet_directory() . '/inc';
 require_once $theme_inc . '/department-context.php';
 require_once $theme_inc . '/shortcodes/department-footer.php';
 require_once $theme_inc . '/taxonomy-helpers.php';
+require_once $theme_inc . '/editors.php'; // editors: byline of single views, the newsroom's editor for items without one
 require_once $theme_inc . '/section-grid.php'; // posts/interviews/videos/podcasts/program tabs sections: 1 + 4 featured grid
 require_once $theme_inc . '/shared-sections.php'; // site-wide sections: header, most read / watched, editors' picks, opinion, archive row
 require_once $theme_inc . '/youtube-shorts.php'; // short videos section: the channel's Shorts feed
@@ -453,6 +454,11 @@ function get_department_intersected_terms(int $department_id, string $taxonomy, 
 function get_departments_for_filter_term(WP_Term $filter_term): array
 {
 	global $wpdb;
+
+	// The newsroom's editor also stands for the items without an editor (inc/editors.php).
+	if (is_team_editor($filter_term)) {
+		return get_team_editor_departments($filter_term);
+	}
 
 	$post_types = get_content_post_types();
 	$pt_placeholders = implode(',', array_fill(0, count($post_types), '%s'));

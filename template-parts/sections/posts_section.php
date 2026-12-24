@@ -115,7 +115,7 @@ $more_icon_uri = get_stylesheet_directory_uri() . '/assets/images/more-icon.svg'
                 if (!empty($editors) && !is_wp_error($editors)) {
                     $post_label = $editors[0]->name;
                 } else {
-                    $post_label = __('Tafaol Saudi', 'hello-elementor-child');
+                    $post_label = get_team_editor_name();
                 }
             } else {
                 // Section is on the Home Page: Pull the "department" taxonomy from the post

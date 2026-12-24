@@ -480,18 +480,20 @@ function is_video_story(int $post_id): bool
 
 /**
  * Writer of an item: its first `post_editor` term and that term's photo (ACF `photo`, acf-json/group_post_editor.json).
+ * An item without an editor is the newsroom's (inc/editors.php).
  *
  * @return array{name: string, photo_id: int}
  */
 function get_story_writer(int $post_id): array
 {
     $editors = get_the_terms($post_id, 'post_editor');
-    if (empty($editors) || is_wp_error($editors)) {
+    $editor = (!empty($editors) && !is_wp_error($editors)) ? $editors[0] : get_team_editor();
+    if (!$editor instanceof WP_Term) {
         return ['name' => __('Tafaol Saudi', 'hello-elementor-child'), 'photo_id' => 0];
     }
-    $photo = function_exists('get_field') ? get_field('photo', $editors[0], false) : 0;
+    $photo = function_exists('get_field') ? get_field('photo', $editor, false) : 0;
     return [
-        'name' => $editors[0]->name,
+        'name' => $editor->name,
         'photo_id' => (int) (is_array($photo) ? ($photo['ID'] ?? 0) : $photo),
     ];
 }

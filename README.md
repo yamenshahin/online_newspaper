@@ -55,11 +55,13 @@ ID-based permalinks are registered in `functions.php` (rewrite rules + `post_lin
 | `international_entity` | All content types    | International bodies (same metadata as government). Flat for now: no groups. |
 | `speaker_influencer` | All content types      | Public figures.                                                         |
 | `event`              | All content types      | Events with organizer and location groups.                              |
-| `post_editor`        | All content types      | Editor attribution. Each editor has a page (`/post_editor/{slug}/`). The optional `photo` is the writer's portrait beside opinion pieces and on that page. |
+| `post_editor`        | All content types      | Editor attribution. Each editor has a page (`/post_editor/{slug}/`), linked from the byline of single views (`render_post_byline()`). The optional `photo` is the writer's portrait beside opinion pieces and on that page. |
 | `program_series`     | `program`              | Groups programs into series.                                            |
 | `car_make` (make → model), `car_year`, `car_origin`, `body_type`, `fuel_type`, `transmission`, `drivetrain`, `car_feature` | `car` | Car directory facets. |
 
 The built-in `category` and `post_tag` are unregistered for every post type.
+
+**The newsroom's editor.** Most items carry no editor. They are credited to the Editors term named «فريق تفاعل السعودية» (`TEAM_EDITOR_NAME`, `inc/editors.php`), an editor like the others: its name is printed where such an item shows an editor (the byline, the card labels on department pages, the opinion list), and a filter on it also takes the items without an editor (`parse_tax_query`), so its page and its «More» lists show them beside the items given to it by hand. The term is found by its name: until it is added in the dashboard, those items show «تفاعل السعودية» as plain text and no query changes. The dashboard keeps the exact filter. On 20,000 posts that filter costs about 150 ms per list of news.
 
 **Editorial flags.** Posts, programs, interviews, infographics and videos have three switches in the «Editorial Flags» box of the edit screen (`acf-json/group_editorial_flags.json`): `editor_pick` (the editors' picks list), `is_opinion` (the opinion list) and `evergreen` (the archive row). They feed the site-wide sections below, so no list has to be kept by hand on the homepage and on every department.
 

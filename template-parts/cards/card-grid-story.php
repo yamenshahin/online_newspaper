@@ -12,7 +12,7 @@ $post_id = get_the_ID();
 $card_label = '';
 if (is_tax('department')) {
     $editors = get_the_terms($post_id, 'post_editor');
-    $card_label = (!empty($editors) && !is_wp_error($editors)) ? implode(_x(' and ', 'between names', 'hello-elementor-child'), wp_list_pluck($editors, 'name')) : __('Tafaol Saudi', 'hello-elementor-child');
+    $card_label = (!empty($editors) && !is_wp_error($editors)) ? implode(_x(' and ', 'between names', 'hello-elementor-child'), wp_list_pluck($editors, 'name')) : get_team_editor_name();
 } else {
     $departments = get_the_terms($post_id, 'department');
     if (!empty($departments) && !is_wp_error($departments)) {

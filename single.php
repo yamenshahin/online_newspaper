@@ -13,16 +13,6 @@ while (have_posts()):
     // Fetch dynamic title from centralized function
     $cpt_labels = get_dynamic_cpt_labels($current_post_type);
     $dynamic_type_name = $cpt_labels['title'];
-
-    // Fetch first term from the 'post_editor' custom taxonomy with fallback
-    $editor_terms = get_the_terms(get_the_ID(), 'post_editor');
-    $display_author = __('Tafaol Saudi', 'hello-elementor-child');
-    if (!empty($editor_terms) && !is_wp_error($editor_terms)) {
-        $first_term = reset($editor_terms);
-        if ($first_term && !empty($first_term->name)) {
-            $display_author = $first_term->name;
-        }
-    }
     ?>
     <main id="primary" class="site-main bg-white pb-24">
 
@@ -45,7 +35,7 @@ while (have_posts()):
                 <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-gray-500">
                     <?php render_post_dates(); ?>
                     <span>&bull;</span>
-                    <span><?php echo esc_html($display_author); ?></span>
+                    <?php render_post_byline(); ?>
                 </div>
 
             </div>

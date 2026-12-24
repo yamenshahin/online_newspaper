@@ -113,7 +113,7 @@ $more_icon_uri = get_stylesheet_directory_uri() . '/assets/images/more-icon.svg'
                 if (!empty($editors) && !is_wp_error($editors)) {
                     $podcast_label = $editors[0]->name;
                 } else {
-                    $podcast_label = __('Tafaol Saudi', 'hello-elementor-child');
+                    $podcast_label = get_team_editor_name();
                 }
             } else {
                 $departments = get_the_terms($post_id, 'department');
