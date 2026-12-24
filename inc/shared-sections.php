@@ -4,9 +4,13 @@
  * archive row (template-parts/sections/shorts_section.php, trending_section.php, editors_opinion_section.php,
  * evergreen_section.php).
  *
- * They show the same content on the homepage and on every department: the page's department only sets the
- * header icon, and the taxonomy filters (?geographic=...) are not applied. So they are hidden while a filter
- * is active (has_active_section_filter()) and skipped on entity archives (get_term_archive_skip_layouts()).
+ * Short videos and the archive row show the same content on the homepage and on every department: the page's
+ * department only sets the header icon. The band and the editors' picks cover the whole site on the homepage and
+ * only the department on its page (a reader who opens a department stays in it). There the band's first list is
+ * the department's most read articles instead of the entities most written about, and the opinion pieces, which
+ * come from the whole site, give their column to the department's most viewed infographics. None of them applies
+ * the taxonomy filters (?geographic=...), so they are hidden while a filter is active
+ * (has_active_section_filter()) and skipped on entity archives (get_term_archive_skip_layouts()).
  *
  * Here: the shared header, the lists (ranked by views or by coverage, flagged by the editors) and the small pieces the
  * templates share. The Shorts feed lives in inc/youtube-shorts.php.
@@ -32,9 +36,10 @@ function get_editorial_flag_post_types(): array
 const EDITORIAL_FLAGS = ['editor_pick', 'is_opinion', 'evergreen'];
 
 /**
- * A flag switched on or off on a published item: the list it feeds is printed on the homepage and on every
- * department, and a page cache would keep the old list on most of those pages. Flags change rarely, so
- * purging everything is fine (as for entity terms, inc/taxonomy-helpers.php); a no-op without LiteSpeed Cache.
+ * A flag switched on or off on a published item: the list it feeds is printed on the homepage and on the
+ * item's department (the archive row: on every department), and a page cache would keep the old list there.
+ * Flags change rarely, so purging everything is fine (as for entity terms, inc/taxonomy-helpers.php); a no-op
+ * without LiteSpeed Cache.
  *
  * Hooked before and after the write: a save rewrites every flag, changed or not (and a first save adds "0" for
  * the flags that are off), so the purge only follows a real change.
@@ -144,8 +149,30 @@ function render_shared_section_header(array $args): void
 // ---------------------------------------------------------------------------
 
 /**
+ * SQL that limits a list to the items of a department: " AND <column> IN (...)" with its values added to
+ * $params, or '' for a list of the whole site. Items of the departments under it count too, as they do in the
+ * tax_query of the page's other sections.
+ *
+ * @param string $column Column holding the post id ("ID", "p.ID").
+ * @param array  $params Values of the query's placeholders so far, in order.
+ */
+function get_department_scope_sql(?WP_Term $department, string $column, array &$params): string
+{
+    global $wpdb;
+    if (!$department instanceof WP_Term) {
+        return '';
+    }
+    $term_ids = get_term_descendant_ids((int) $department->term_id, 'department');
+    $params[] = 'department';
+    array_push($params, ...$term_ids);
+    return " AND {$column} IN (SELECT dr.object_id FROM {$wpdb->term_relationships} dr"
+        . " JOIN {$wpdb->term_taxonomy} dt ON dt.term_taxonomy_id = dr.term_taxonomy_id"
+        . ' WHERE dt.taxonomy = %s AND dt.term_id IN (' . implode(',', array_fill(0, count($term_ids), '%d')) . '))';
+}
+
+/**
  * Published items of $post_types ranked by views (most viewed first, then newest), optionally published after
- * and / or before a moment (site-local "Y-m-d H:i:s").
+ * and / or before a moment (site-local "Y-m-d H:i:s") and limited to a department.
  *
  * Two plain reads ranked in PHP: the counters (`post_views_count`, functions.php) and the candidate posts.
  * Joining and sorting them in SQL takes seconds once the date range is wide (about 20,000 posts).
@@ -155,7 +182,7 @@ function render_shared_section_header(array $args): void
  * @param int[]    $exclude
  * @return int[]
  */
-function query_most_viewed_ids(array $post_types, int $limit, string $after = '', string $before = '', array $exclude = []): array
+function query_most_viewed_ids(array $post_types, int $limit, string $after = '', string $before = '', array $exclude = [], ?WP_Term $department = null): array
 {
     global $wpdb;
     static $views = null;
@@ -181,6 +208,7 @@ function query_most_viewed_ids(array $post_types, int $limit, string $after = ''
         $where .= ' AND post_date < %s';
         $params[] = $before;
     }
+    $where .= get_department_scope_sql($department, 'ID', $params);
     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders are built above.
     $rows = $wpdb->get_results($wpdb->prepare("SELECT ID, post_date FROM {$wpdb->posts} WHERE {$where}", $params), ARRAY_N);
 
@@ -203,18 +231,18 @@ function get_days_ago_datetime(int $days): string
 }
 
 /**
- * Most viewed published items of $post_types among those published in the last $days days, most viewed first.
- * A period with fewer than $limit viewed items widens (RANKED_LIST_WINDOWS) until the list is full, so the
- * section never comes up short on a quiet week.
+ * Most viewed published items of $post_types among those published in the last $days days, most viewed first:
+ * of the whole site, or of $department. A period with fewer than $limit viewed items widens
+ * (RANKED_LIST_WINDOWS) until the list is full, so the section never comes up short on a quiet week.
  *
  * @param string[] $post_types
  * @return int[]
  */
-function get_most_viewed_ids(array $post_types, int $limit, int $days): array
+function get_most_viewed_ids(array $post_types, int $limit, int $days, ?WP_Term $department = null): array
 {
     $limit = max(1, $limit);
     $days = max(1, $days);
-    $cache_key = 'most_viewed_' . md5(wp_json_encode([$post_types, $limit, $days]));
+    $cache_key = 'most_viewed_' . md5(wp_json_encode([$post_types, $limit, $days, $department ? (int) $department->term_id : 0]));
     $cached = get_transient($cache_key);
     if (is_array($cached)) {
         return $cached;
@@ -225,7 +253,7 @@ function get_most_viewed_ids(array $post_types, int $limit, int $days): array
         if ($window !== 0 && $window < $days) {
             continue; // narrower than the section's own period
         }
-        $ids = query_most_viewed_ids($post_types, $limit, $window ? get_days_ago_datetime($window) : '');
+        $ids = query_most_viewed_ids($post_types, $limit, $window ? get_days_ago_datetime($window) : '', '', [], $department);
         if (count($ids) >= $limit) {
             break;
         }
@@ -319,22 +347,27 @@ function n_items(int $n): string
 }
 
 /**
- * Newest published items carrying an editorial flag (`editor_pick`, `is_opinion`), newest first. Not cached
- * here; a page cache in front of the site still serves the old list until that page is purged.
+ * Newest published items carrying an editorial flag (`editor_pick`, `is_opinion`), newest first: of the whole
+ * site, or of $department. Not cached here; a page cache in front of the site still serves the old list until
+ * that page is purged.
  *
  * @param string[] $post_types Default: every type that has the flags.
  * @return WP_Post[]
  */
-function get_flagged_posts(string $flag, int $limit, array $post_types = []): array
+function get_flagged_posts(string $flag, int $limit, array $post_types = [], ?WP_Term $department = null): array
 {
-    $query = new WP_Query([
+    $query_args = [
         'post_type' => $post_types ?: get_editorial_flag_post_types(),
         'post_status' => 'publish',
         'posts_per_page' => max(1, $limit),
         'meta_query' => [['key' => $flag, 'value' => '1']],
         'no_found_rows' => true,
         'ignore_sticky_posts' => true,
-    ]);
+    ];
+    if ($department instanceof WP_Term) {
+        $query_args['tax_query'] = [['taxonomy' => 'department', 'field' => 'term_id', 'terms' => (int) $department->term_id]];
+    }
+    $query = new WP_Query($query_args);
     update_post_thumbnail_cache($query);
     return $query->posts;
 }

@@ -3632,6 +3632,10 @@ msgstr "اختيارات المحررين"
 msgid "Opinion"
 msgstr "مقالات رأي"
 
+#: template-parts/sections/editors_opinion_section.php:47
+msgid "Most viewed"
+msgstr "الأكثر مشاهدة"
+
 #: template-parts/sections/evergreen_section.php:43
 msgid "Stories you shouldn't miss"
 msgstr "قصص لا تفوتك"

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T01:40:12+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:22:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: hello-elementor-child\n"
@@ -69,7 +69,7 @@ msgstr ""
 #: archive-car.php:22
 #: car-brands.php:28
 #: inc/cars/directory.php:348
-#: inc/cars/helpers.php:582
+#: inc/cars/helpers.php:588
 #: template-parts/sections/cars_section.php:22
 #: template-parts/sections/car_home_section.php:40
 #: template-parts/sections/car_origins_section.php:24
@@ -104,12 +104,12 @@ msgstr ""
 msgid "No sections configured for the homepage."
 msgstr ""
 
-#: functions.php:114
+#: functions.php:128
 #: inc/submissions/registry.php:421
 msgid "Choose…"
 msgstr ""
 
-#: functions.php:159
+#: functions.php:173
 #: template-parts/sections/geographic_section.php:135
 #: template-parts/sections/geographic_section.php:234
 #: template-parts/sections/program_series_section.php:289
@@ -117,30 +117,30 @@ msgstr ""
 msgid "Show more"
 msgstr ""
 
-#: functions.php:160
+#: functions.php:174
 #: template-parts/sections/program_series_section.php:305
 msgid "Show less"
 msgstr ""
 
 #. translators: %s: model-year title
-#: functions.php:196
+#: functions.php:210
 #: single-car_model_year.php:108
 msgid "Photo gallery"
 msgstr ""
 
-#: functions.php:197
+#: functions.php:211
 #: template-parts/sections/shorts_section.php:53
 msgid "Close"
 msgstr ""
 
-#: functions.php:198
+#: functions.php:212
 #: template-parts/sections/program_tabs_section.php:150
 #: template-parts/sections/shorts_section.php:54
 #: template-parts/sections/shorts_section.php:80
 msgid "Previous"
 msgstr ""
 
-#: functions.php:199
+#: functions.php:213
 #: template-parts/sections/program_tabs_section.php:196
 #: template-parts/sections/shorts_section.php:55
 #: template-parts/sections/shorts_section.php:109
@@ -148,89 +148,89 @@ msgid "Next"
 msgstr ""
 
 #. translators: %d: photo number
-#: functions.php:201
+#: functions.php:215
 #, php-format
 msgid "Photo %d"
 msgstr ""
 
-#: functions.php:631
+#: functions.php:645
 #, php-format
 msgid "Published on %s"
 msgstr ""
 
-#: functions.php:645
+#: functions.php:659
 #, php-format
 msgid "Last updated %s"
 msgstr ""
 
-#: functions.php:730
+#: functions.php:744
 #: inc/submissions/registry.php:71
 #: template-parts/entities/entity-browse-section.php:86
 msgid "Saudi Government Entities"
 msgstr ""
 
-#: functions.php:731
+#: functions.php:745
 msgid "Sort content by government entity"
 msgstr ""
 
-#: functions.php:734
+#: functions.php:748
 #: inc/submissions/registry.php:72
 #: template-parts/entities/entity-browse-section.php:87
 msgid "Private Sector"
 msgstr ""
 
-#: functions.php:735
+#: functions.php:749
 msgid "Sort content by private sector"
 msgstr ""
 
-#: functions.php:738
+#: functions.php:752
 #: inc/acf-json-strings.php:413
 #: inc/submissions/registry.php:73
 #: template-parts/entities/entity-browse-section.php:88
 msgid "Events"
 msgstr ""
 
-#: functions.php:739
+#: functions.php:753
 msgid "Sort content by event"
 msgstr ""
 
-#: functions.php:742
+#: functions.php:756
 #: inc/acf-json-strings.php:432
 #: inc/submissions/registry.php:74
 #: template-parts/entities/entity-browse-section.php:89
 msgid "International Entities"
 msgstr ""
 
-#: functions.php:743
+#: functions.php:757
 msgid "Sort content by international entity"
 msgstr ""
 
-#: functions.php:888
+#: functions.php:902
 msgid "Post Views"
 msgstr ""
 
-#: functions.php:892
+#: functions.php:906
 msgid "Total unique session views by real users."
 msgstr ""
 
-#: functions.php:910
+#: functions.php:924
 msgid "Views"
 msgstr ""
 
-#: functions.php:1046
-#: functions.php:1062
-#: functions.php:1068
+#: functions.php:1060
+#: functions.php:1076
+#: functions.php:1082
 #: inc/acf-json-strings.php:19
 msgid "Detailed Description"
 msgstr ""
 
-#: functions.php:1145
-#: functions.php:1156
+#: functions.php:1159
+#: functions.php:1170
 #: inc/acf-json-strings.php:291
 msgid "Department"
 msgstr ""
 
-#: functions.php:1149
+#: functions.php:1163
 #: inc/acf-json-strings.php:308
 msgid "Program Series"
 msgstr ""
@@ -1976,7 +1976,7 @@ msgid "Make"
 msgstr ""
 
 #: inc/cars.php:21
-#: inc/cars/helpers.php:1151
+#: inc/cars/helpers.php:1157
 #: taxonomy-car_make.php:32
 #: template-parts/sections/car_compare_section.php:130
 msgid "Model"
@@ -2016,8 +2016,8 @@ msgstr ""
 #. translators: %s: model-year title
 #: inc/cars.php:36
 #: inc/cars/compare.php:325
-#: inc/cars/helpers.php:997
-#: inc/cars/helpers.php:1152
+#: inc/cars/helpers.php:1003
+#: inc/cars/helpers.php:1158
 #: single-car_model_year.php:100
 #: taxonomy-car_make.php:86
 msgid "Price"
@@ -2116,7 +2116,7 @@ msgid "Remove %s from the comparison"
 msgstr ""
 
 #: inc/cars/compare.php:392
-#: inc/cars/helpers.php:814
+#: inc/cars/helpers.php:820
 #: inc/cars/highlights.php:189
 msgid "No price"
 msgstr ""
@@ -2254,7 +2254,7 @@ msgid "%s UAE dirhams"
 msgstr ""
 
 #. translators: %s: number of cars
-#: inc/cars/helpers.php:509
+#: inc/cars/helpers.php:515
 #, php-format
 msgid "%s car"
 msgid_plural "%s cars"
@@ -2262,7 +2262,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of models
-#: inc/cars/helpers.php:515
+#: inc/cars/helpers.php:521
 #, php-format
 msgid "%s model"
 msgid_plural "%s models"
@@ -2270,7 +2270,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of brands
-#: inc/cars/helpers.php:521
+#: inc/cars/helpers.php:527
 #, php-format
 msgid "%s brand"
 msgid_plural "%s brands"
@@ -2278,7 +2278,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of trims
-#: inc/cars/helpers.php:527
+#: inc/cars/helpers.php:533
 #, php-format
 msgid "%s trim"
 msgid_plural "%s trims"
@@ -2286,7 +2286,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of model years
-#: inc/cars/helpers.php:533
+#: inc/cars/helpers.php:539
 #, php-format
 msgid "%s model year"
 msgid_plural "%s model years"
@@ -2294,25 +2294,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of photos
-#: inc/cars/helpers.php:539
+#: inc/cars/helpers.php:545
 #, php-format
 msgid "%s photo"
 msgid_plural "%s photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/cars/helpers.php:582
+#: inc/cars/helpers.php:588
 #: search.php:46
 #: template-parts/archive/cpt-loop.php:113
 msgid "Home"
 msgstr ""
 
-#: inc/cars/helpers.php:584
+#: inc/cars/helpers.php:590
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/cars/helpers.php:638
-#: inc/shared-sections.php:135
+#: inc/cars/helpers.php:644
+#: inc/shared-sections.php:140
 #: template-parts/sections/infographics_section.php:95
 #: template-parts/sections/interviews_section.php:97
 #: template-parts/sections/podcasts_section.php:99
@@ -2323,122 +2323,122 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: inc/cars/helpers.php:664
+#: inc/cars/helpers.php:670
 msgid "Show more cars"
 msgstr ""
 
-#: inc/cars/helpers.php:835
+#: inc/cars/helpers.php:841
 msgid "Under"
 msgstr ""
 
-#: inc/cars/helpers.php:835
+#: inc/cars/helpers.php:841
 msgid "Over"
 msgstr ""
 
-#: inc/cars/helpers.php:857
+#: inc/cars/helpers.php:863
 msgid "thousand SAR"
 msgstr ""
 
-#: inc/cars/helpers.php:860
+#: inc/cars/helpers.php:866
 msgid "Coming soon"
 msgstr ""
 
-#: inc/cars/helpers.php:896
+#: inc/cars/helpers.php:902
 #: single-car_model_year.php:27
 msgid "Sub-family"
 msgstr ""
 
-#: inc/cars/helpers.php:971
+#: inc/cars/helpers.php:977
 msgid "Hide"
 msgstr ""
 
-#: inc/cars/helpers.php:971
+#: inc/cars/helpers.php:977
 msgid "...Read more"
 msgstr ""
 
-#: inc/cars/helpers.php:997
+#: inc/cars/helpers.php:1003
 msgid "Price starts from"
 msgstr ""
 
-#: inc/cars/helpers.php:1000
+#: inc/cars/helpers.php:1006
 msgid "VAT included"
 msgstr ""
 
-#: inc/cars/helpers.php:1000
+#: inc/cars/helpers.php:1006
 msgid "Excluding VAT"
 msgstr ""
 
-#: inc/cars/helpers.php:1002
+#: inc/cars/helpers.php:1008
 msgid "No published price"
 msgstr ""
 
-#: inc/cars/helpers.php:1006
+#: inc/cars/helpers.php:1012
 msgid "Warranty:"
 msgstr ""
 
-#: inc/cars/helpers.php:1042
-#: inc/cars/helpers.php:1052
+#: inc/cars/helpers.php:1048
+#: inc/cars/helpers.php:1058
 msgid "View full size"
 msgstr ""
 
 #. translators: 1: photo number, 2: number of photos
-#: inc/cars/helpers.php:1065
+#: inc/cars/helpers.php:1071
 #, php-format
 msgid "Photo %1$d of %2$d"
 msgstr ""
 
 #. translators: %s: number of photos ("12 photos")
-#: inc/cars/helpers.php:1071
+#: inc/cars/helpers.php:1077
 #, php-format
 msgid "%s in the gallery - click a photo to view it full size"
 msgstr ""
 
-#: inc/cars/helpers.php:1100
+#: inc/cars/helpers.php:1106
 msgid "Price list"
 msgstr ""
 
-#: inc/cars/helpers.php:1151
+#: inc/cars/helpers.php:1157
 msgid "Lowest price"
 msgstr ""
 
-#: inc/cars/helpers.php:1151
+#: inc/cars/helpers.php:1157
 msgid "Highest price"
 msgstr ""
 
 #. translators: %s: model-year title
-#: inc/cars/helpers.php:1152
+#: inc/cars/helpers.php:1158
 #: single-car_model_year.php:100
 #: taxonomy-car_make.php:86
 #: template-parts/sections/car_compare_section.php:135
 msgid "Trim"
 msgstr ""
 
-#: inc/cars/helpers.php:1153
+#: inc/cars/helpers.php:1159
 msgid "Latest price list"
 msgstr ""
 
 #. translators: %s: model name
-#: inc/cars/helpers.php:1243
+#: inc/cars/helpers.php:1249
 #, php-format
 msgid "Other trims of %s"
 msgstr ""
 
 #. translators: %s: model name
-#: inc/cars/helpers.php:1243
+#: inc/cars/helpers.php:1249
 msgid "the model"
 msgstr ""
 
-#: inc/cars/helpers.php:1244
+#: inc/cars/helpers.php:1250
 msgid "Rival cars"
 msgstr ""
 
-#: inc/cars/helpers.php:1251
+#: inc/cars/helpers.php:1257
 #: template-parts/related/related-content.php:16
 msgid "You may also like"
 msgstr ""
 
 #. translators: %s: number of published items (articles, videos, ...)
-#: inc/shared-sections.php:318
+#: inc/shared-sections.php:346
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
@@ -2446,14 +2446,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: human time difference, e.g. "8 hours"
-#: inc/shared-sections.php:439
+#: inc/shared-sections.php:472
 #: template-parts/cards/card-grid-story.php:36
 #: template-parts/cards/card-hero-featured.php:63
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: inc/shared-sections.php:457
+#: inc/shared-sections.php:490
 #: single-podcast.php:11
 #: single.php:19
 #: template-parts/cards/card-grid-story.php:15
@@ -3651,12 +3651,16 @@ msgstr ""
 msgid "All brands by country of origin"
 msgstr ""
 
-#: template-parts/sections/editors_opinion_section.php:32
+#: template-parts/sections/editors_opinion_section.php:35
 msgid "Editors' picks"
 msgstr ""
 
-#: template-parts/sections/editors_opinion_section.php:33
+#: template-parts/sections/editors_opinion_section.php:36
 msgid "Opinion"
+msgstr ""
+
+#: template-parts/sections/editors_opinion_section.php:47
+msgid "Most viewed"
 msgstr ""
 
 #: template-parts/sections/evergreen_section.php:43
@@ -3835,16 +3839,16 @@ msgstr ""
 msgid "View profile and articles"
 msgstr ""
 
-#: template-parts/sections/trending_section.php:34
+#: template-parts/sections/trending_section.php:36
 msgid "Most talked about"
 msgstr ""
 
-#: template-parts/sections/trending_section.php:35
+#: template-parts/sections/trending_section.php:37
 msgid "Most watched"
 msgstr ""
 
 #. translators: %s: a number of items, e.g. "6 items"
-#: template-parts/sections/trending_section.php:75
+#: template-parts/sections/trending_section.php:104
 #, php-format
 msgid "%s this week"
 msgstr ""
