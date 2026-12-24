@@ -3756,6 +3756,18 @@ msgstr "من الأرشيف"
 msgid "Keep resurfacing this item in the archive row"
 msgstr "تُعرض هذه المادة مجددًا في صف الأرشيف"
 
+#: inc/acf-json-strings.php
+msgid "News or article"
+msgstr "خبر أم مقال"
+
+#: inc/acf-json-strings.php
+msgid "News item"
+msgstr "خبر"
+
+#: inc/acf-json-strings.php
+msgid "This post is a news item. Leave it off for an article."
+msgstr "هذه المادة خبر. اتركه مطفأً إذا كانت مقالًا."
+
 #: inc/acf-json-strings.php:98
 msgid "Editor Metadata"
 msgstr "بيانات المحرر"
