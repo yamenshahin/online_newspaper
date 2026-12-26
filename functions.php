@@ -238,6 +238,23 @@ function hello_elementor_child_preload_fonts()
 }
 add_action('wp_head', 'hello_elementor_child_preload_fonts', 1);
 
+
+// ---------------------------------------------------------------------------
+// Referrer policy
+// ---------------------------------------------------------------------------
+
+// Cloudflare sends "Referrer-Policy: same-origin" for the live site, so other sites get no Referer from our
+// pages. YouTube refuses to play an embed without one ("Video player configuration error", Error 153). The
+// player's own referrerpolicy attribute is not enough in Safari: the lazy loader (EWWW) fills in the iframe's
+// src after the frame exists, and for that navigation WebKit uses the page's policy, not the attribute. So the
+// videos played in Chrome and Firefox and failed on every iPhone. A meta tag replaces the header's policy for
+// the page: other sites get the origin only (https://tafaol.sa/), the browsers' own default.
+function print_referrer_policy_meta()
+{
+	echo '<meta name="referrer" content="strict-origin-when-cross-origin">' . "\n";
+}
+add_action('wp_head', 'print_referrer_policy_meta', 0);
+
 // Completely disable Elementor from printing its default Google Fonts (Roboto / Roboto Slab)
 add_filter('elementor/frontend/print_google_fonts', '__return_false');
 
