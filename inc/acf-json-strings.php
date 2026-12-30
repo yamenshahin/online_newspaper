@@ -32,6 +32,8 @@ return [
     __('e.g., "Cairo", "2015", "Technology"', 'hello-elementor-child'),
     __('Footer Logo', 'hello-elementor-child'),
     __('Footer Label', 'hello-elementor-child'),
+    __('Contact Info', 'hello-elementor-child'),
+    __('Shown in the footer under "Contact us", one item per line. When empty, the footer uses the contact info of the fallback department.', 'hello-elementor-child'),
     __('Image', 'hello-elementor-child'),
     __('Please ensure the uploaded image has a 3:4 aspect ratio and a maximum width of 1920px.', 'hello-elementor-child'),
     __('Add Social Media Link', 'hello-elementor-child'),

@@ -180,7 +180,7 @@ Field groups `group_submission` and `group_submission_review` live in `acf-json/
 | Shortcode                         | Use                                                          |
 | :-------------------------------- | :----------------------------------------------------------- |
 | `[department_footer_branding]`    | Footer logo + label for the current department.             |
-| `[department_footer_social]`      | Social links for the current department.                    |
+| `[department_footer_social]`      | Social links, then contact info, for the current department. |
 | `[plain_menu name="…"]` / `[plain_menu location="…"]` | Flat, single-level menu links (optional `class`). |
 | `[entity_submit]`                 | Entity submission form (page `submit-entity`): type picker, then an ACF form that creates a pending `user_submits` request. |
 | `[entity_account]`                | Submitter account (page `my-account`): login form, greeting, request list with status. |

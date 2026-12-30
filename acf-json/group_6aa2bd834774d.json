@@ -315,6 +315,27 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6b35551d48147",
+            "label": "Contact Info",
+            "name": "contact_info",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Shown in the footer under \"Contact us\", one item per line. When empty, the footer uses the contact info of the fallback department.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -338,5 +359,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793718969
+    "modified": 1798657309
 }

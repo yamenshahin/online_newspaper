@@ -3903,3 +3903,15 @@ msgstr "اقرأ هذا الخبر من صحيفة %s وناقشه معي:"
 #, php-format
 msgid "Sum up its main points, then explain its background and what it means for the reader. Name %1$s (%2$s) as the source when you cite it."
 msgstr "لخّص أهم ما جاء فيه، ثم اشرح خلفيته وما يعنيه للقارئ. واذكر صحيفة %1$s (%2$s) مصدرًا للخبر عند الاستشهاد به."
+
+#: inc/shortcodes/department-footer.php
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+#: inc/acf-json-strings.php
+msgid "Contact Info"
+msgstr "بيانات التواصل"
+
+#: inc/acf-json-strings.php
+msgid "Shown in the footer under \"Contact us\", one item per line. When empty, the footer uses the contact info of the fallback department."
+msgstr "تظهر في التذييل تحت «اتصل بنا»، كل معلومة في سطر. لو تُركت فارغة يعرض التذييل بيانات قسم «عن السعودية»."
