@@ -114,6 +114,13 @@ while (have_posts()):
             <?php endif; ?>
 
         </article>
+
+        <?php
+        // News, videos, infographics, interviews and programs whose title names this model (this year first,
+        // topped up with the make's): one section per type, as on the home page
+        $year_terms = car_post_terms($year_id);
+        car_content_sections($year_terms['model'], $year_terms['make'], (int) $model_year);
+        ?>
     </main>
     <?php
 endwhile;

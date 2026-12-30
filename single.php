@@ -95,6 +95,8 @@ while (have_posts()):
             </div>
         </article>
 
+        <?php render_article_cars(); // the cars the title names, from the car directory ?>
+
         <?php get_template_part('template-parts/related/related-content'); ?>
 
     </main>

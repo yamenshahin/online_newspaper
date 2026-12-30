@@ -98,6 +98,13 @@ while (have_posts()):
             <?php car_siblings($car_id); ?>
 
         </article>
+
+        <?php
+        // News, videos, infographics, interviews and programs whose title names this model (its year first,
+        // topped up with the make's): one section per type, as on the home page
+        $car_terms = car_post_terms($car_id);
+        car_content_sections($car_terms['model'], $car_terms['make'], (int) $model_year);
+        ?>
     </main>
     <?php
 endwhile;

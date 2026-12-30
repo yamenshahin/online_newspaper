@@ -3904,6 +3904,45 @@ msgstr "اقرأ هذا الخبر من صحيفة %s وناقشه معي:"
 msgid "Sum up its main points, then explain its background and what it means for the reader. Name %1$s (%2$s) as the source when you cite it."
 msgstr "لخّص أهم ما جاء فيه، ثم اشرح خلفيته وما يعنيه للقارئ. واذكر صحيفة %1$s (%2$s) مصدرًا للخبر عند الاستشهاد به."
 
+#: inc/cars/article-links.php
+msgid "In the car directory"
+msgstr "في دليل السيارات"
+
+#. translators: %s: brand or model name
+#: inc/cars/article-links.php
+#, php-format
+msgctxt "car page section"
+msgid "Latest news about %s"
+msgstr "أحدث الأخبار عن %s"
+
+#. translators: %s: brand or model name
+#: inc/cars/article-links.php
+#, php-format
+msgctxt "car page section"
+msgid "Latest videos about %s"
+msgstr "أحدث الفيديوهات عن %s"
+
+#. translators: %s: brand or model name
+#: inc/cars/article-links.php
+#, php-format
+msgctxt "car page section"
+msgid "Latest infographics about %s"
+msgstr "أحدث الإنفوجرافيك عن %s"
+
+#. translators: %s: brand or model name
+#: inc/cars/article-links.php
+#, php-format
+msgctxt "car page section"
+msgid "Latest interviews about %s"
+msgstr "أحدث الحوارات واللقاءات عن %s"
+
+#. translators: %s: brand or model name
+#: inc/cars/article-links.php
+#, php-format
+msgctxt "car page section"
+msgid "Latest program episodes about %s"
+msgstr "أحدث حلقات البرامج عن %s"
+
 #: inc/shortcodes/department-footer.php
 msgid "Contact us"
 msgstr "اتصل بنا"

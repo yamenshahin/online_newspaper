@@ -33,6 +33,7 @@ if (defined('WP_CLI') && WP_CLI) {
 	require_once $theme_inc . '/faq-cli.php';  // wp faq convert | restore: old FAQ shortcodes → <details class="faq-item">
 	require_once $theme_inc . '/program-video-cli.php'; // wp program-video embed | restore: old video/tweet field → top of the content
 }
+require_once $theme_inc . '/cars/article-links.php'; // cars <-> articles: links read from the article title, wp cars link-articles
 require_once $theme_inc . '/site-search.php';
 require_once $theme_inc . '/related-content.php';
 require_once $theme_inc . '/submissions/registry.php';      // entity submissions: taxonomy registry, depth rules, /submission-parents

@@ -91,6 +91,10 @@ $title = $term ? car_term_title($term) : '';
         echo $table; // phpcs:ignore WordPress.Security.EscapeOutput -- built by car_price_table(), escaped there
         car_section_close();
     }
+
+    // news, videos, infographics, interviews and programs whose title names this model (topped up with the
+    // make's) or this make: one section per type, as on the home page
+    car_content_sections($is_model ? $term : null, $make);
     ?>
 </main>
 <?php
